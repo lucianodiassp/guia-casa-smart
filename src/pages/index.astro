@@ -10,7 +10,8 @@ import { SITE } from '../lib/site';
 const articles = await getPublishedArticles();
 const featuredArticles = articles.filter((a) => a.data.featured);
 const heroFeatured = featuredArticles[0] ?? articles[0];
-const recentArticles = articles.filter((a) => a.id !== heroFeatured?.id);
+const recentArticles = articles.filter((a) => a.id !== heroFeatured?.id).slice(0, 6);
+const totalArticles = articles.length;
 const countByPillar = PILLAR_LIST.reduce<Record<string, number>>((acc, pillar) => {
   acc[pillar.slug] = articles.filter((a) => a.data.pillar === pillar.slug).length;
   return acc;
@@ -168,18 +169,24 @@ const countByPillar = PILLAR_LIST.reduce<Record<string, number>>((acc, pillar) =
 
   <!-- Últimos Guias e Reviews -->
   <section aria-labelledby="ultimos-heading" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-      <div>
-        <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-          Publicações Recentes
-        </p>
-        <h2 id="ultimos-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-          Guias práticos e comparativos
-        </h2>
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+            Publicações Recentes
+          </p>
+          <h2 id="ultimos-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+            Guias práticos e comparativos
+          </h2>
+        </div>
+        <a
+          href="/busca"
+          class="text-sm font-semibold text-teal-700 hover:text-teal-900 dark:text-teal-400 dark:hover:text-teal-300"
+        >
+          Ver todos os {totalArticles} guias →
+        </a>
       </div>
-    </div>
 
-    <div class="mt-7 grid gap-6 md:grid-cols-2">
+    <div class="mt-7 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {recentArticles.map((article) => (
         <ArticleCard article={article} />
       ))}
