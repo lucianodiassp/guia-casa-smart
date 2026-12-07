@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import { SITE } from '../lib/site';
+
+const breadcrumbs = [
+  { name: 'Início', href: '/' },
+  { name: 'Política de Privacidade', href: '/politica-privacidade' },
+];
+---
+
+<BaseLayout
+  title="Política de Privacidade (LGPD)"
+  description="Saiba como o Guia Casa Smart trata dados pessoais, cookies e links de terceiros em conformidade com a LGPD (Lei nº 13.709/2018)."
+  canonicalPath="/politica-privacidade"
+  breadcrumbs={breadcrumbs}
+  pagefindIgnore={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-slate-200 pb-8 dark:border-slate-800">
+      <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+        Conformidade LGPD — Lei nº 13.709/2018
+      </p>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        Política de Privacidade
+      </h1>
+      <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">
+        Última atualização: dezembro de 2026 • Controlador: {SITE.name} ({SITE.domain})
+      </p>
+    </header>
+
+    <div class="prose-article mt-8">
+      <p>
+        A sua privacidade é levada a sério no <strong>{SITE.name}</strong>. Esta Política de Privacidade explica de forma clara quais dados coletamos, por que coletamos e quais são os seus direitos conforme a <strong>Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)</strong>.
+      </p>
+
+      <h2>1. Quais dados coletamos</h2>
+      <ul>
+        <li>
+          <strong>Navegação sem cadastro:</strong> você pode ler todos os guias, usar a busca e a calculadora de consumo sem criar conta nem informar dados pessoais.
+        </li>
+        <li>
+          <strong>Preferência de tema local:</strong> salvamos localmente no seu navegador (<code>localStorage</code>) apenas a sua escolha entre modo claro ou escuro (chave <code>gcs-theme</code>). Essa informação não sai do seu dispositivo.
+        </li>
+        <li>
+          <strong>Mensagens de contato:</strong> quando você envia uma mensagem pela página de <a href="/contato">Contato</a> ou por e-mail, coletamos apenas seu nome, e-mail e o conteúdo da mensagem para responder à sua solicitação.
+        </li>
+        <li>
+          <strong>Métricas agregadas de audiência (quando ativas):</strong> podemos utilizar ferramentas de estatística com anonimização de IP para entender quais guias são mais úteis e melhorar o desempenho do site.
+        </li>
+      </ul>
+
+      <h2>2. Cookies de terceiros, publicidade (Google AdSense) e links de afiliados</h2>
+      <p>
+        Nossos artigos contêm links para lojas parceiras (como Amazon, Mercado Livre, Shopee e Magalu). Ao clicar nesses links, você é redirecionado para o domínio da loja parceira, que pode utilizar cookies próprios para registrar a indicação de afiliado e processar sua compra. Recomendamos consultar a política de privacidade da loja de destino antes de finalizar qualquer transação.
+      </p>
+      <p>
+        Também podemos exibir anúncios veiculados por redes de publicidade parceiras, incluindo o <strong>Google AdSense</strong>. O Google e fornecedores terceirizados podem usar cookies para exibir anúncios relevantes com base nas suas visitas anteriores a este ou a outros sites. Você pode gerenciar ou desativar a publicidade personalizada a qualquer momento nas{' '}
+        <a
+          href="https://adssettings.google.com"
+          target="_blank"
+          rel="nofollow noopener noreferrer"
+        >
+          Configurações de Anúncios do Google
+        </a>{' '}
+        ou ajustando as permissões de cookies do seu navegador.
+      </p>
+
+      <h2>3. Base legal e finalidade do tratamento</h2>
+      <p>
+        Tratamos dados pessoais estritamente para: (a) responder contatos enviados voluntariamente pelo titular (execução de solicitação/consentimento); (b) manter a segurança e o funcionamento técnico do site (legítimo interesse); e (c) cumprir eventuais obrigações legais. Não vendemos nem compartilhamos listas de e-mail com terceiros.
+      </p>
+
+      <h2>4. Seus direitos como titular (Art. 18 da LGPD)</h2>
+      <p>Você pode solicitar a qualquer momento:</p>
+      <ul>
+        <li>Confirmação da existência de tratamento e acesso aos seus dados pessoais;</li>
+        <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
+        <li>Anonimização, bloqueio ou eliminação de dados desnecessários;</li>
+        <li>Revogação do consentimento anteriormente concedido.</li>
+      </ul>
+
+      <h2>5. Retenção e segurança</h2>
+      <p>
+        Mensagens recebidas via contato são mantidas apenas pelo tempo necessário para o atendimento e histórico editorial básico. Adotamos conexão criptografada (HTTPS) e boas práticas de arquitetura estática para reduzir a superfície de exposição de dados.
+      </p>
+
+      <h2>6. Contato do Encarregado (DPO / Privacidade)</h2>
+      <p>
+        Para exercer seus direitos previstos na LGPD ou esclarecer dúvidas sobre esta política, escreva para{' '}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> com o assunto <em>"Privacidade / LGPD"</em>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,80 @@
+# ==============================================================================
+# Guia Casa Smart (guiacasasmart.com) — Configuração Apache / LiteSpeed (Hostinger)
+# ==============================================================================
+
+# Impede listagem de diretórios
+Options -Indexes
+
+# Página 404 personalizada gerada pelo Astro
+ErrorDocument 404 /404.html
+
+# ------------------------------------------------------------------------------
+# 1. Redirecionamento permanente 301: HTTP -> HTTPS
+# ------------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 2. Cabeçalhos de Segurança
+# ------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 3. Compressão Gzip / Deflate
+# ------------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json application/xml application/rss+xml
+  AddOutputFilterByType DEFLATE image/svg+xml application/wasm
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 4. Cache de Navegador para Arquivos Estáticos
+# ------------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 week"
+
+  # HTML, Sitemap e RSS (sempre atualizados)
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/xml "access plus 1 hour"
+  ExpiresByType application/rss+xml "access plus 1 hour"
+
+  # Imagens e fontes
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+
+  # CSS, JS e índice estático Pagefind
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/wasm "access plus 1 month"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Assets com hash do Astro podem ser cacheados de forma imutável
+  <FilesMatch "\.(webp|avif|svg|png|jpe?g|ico|woff2|css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # HTML sempre revalidado para refletir novos guias rapidamente
+  <FilesMatch "\.(html|xml)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>

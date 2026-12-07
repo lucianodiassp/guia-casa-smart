@@ -1,0 +1,40 @@
+{
+  "name": "Smart Plug Wi-Fi Ekaza 16A com Monitor de Energia",
+  "brand": "Ekaza",
+  "pillar": "automacao",
+  "badge": "Ideal para Eletros Comuns",
+  "summary": "Transforma cafeteiras, ventiladores, abajures e filtros em aparelhos inteligentes, além de medir o consumo em kWh em tempo real pelo aplicativo.",
+  "priceRange": "Faixa: R$ 65 – R$ 95",
+  "rating": 4.7,
+  "image": "/images/automacao/tomada-smart.webp",
+  "imageAlt": "Tomada inteligente Wi-Fi padrão brasileiro de 3 pinos na cor branca",
+  "highlights": [
+    "Suporta até 16A (ideal para aparelhos mais potentes dentro do limite nominal)",
+    "Medição de consumo elétrico (Watts e kWh) para identificar vilões da conta de luz",
+    "Padrão brasileiro NBR 14136 com proteção contra sobrecarga"
+  ],
+  "specs": {
+    "Corrente Máxima": "16A (até 1760W em 110V / 3520W em 220V)",
+    "Conectividade": "Wi-Fi 2,4 GHz",
+    "Compatibilidade": "Alexa, Google Assistente e Smart Life / Tuya",
+    "Medidor de Consumo": "Sim (em tempo real e histórico mensal)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=tomada+inteligente+16a+monitor+energia&tag=guiacasasmart-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/tomada-inteligente-wifi-16a-monitor-energia"
+    },
+    {
+      "store": "shopee",
+      "label": "Ver na Shopee",
+      "url": "https://shopee.com.br/search?keyword=tomada+inteligente+16a"
+    }
+  ]
+}
+

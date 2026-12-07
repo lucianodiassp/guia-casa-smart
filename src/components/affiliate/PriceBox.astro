@@ -1,0 +1,104 @@
+---
+import { STORE_CONFIG, type AffiliateStore } from '../../lib/format';
+
+export interface AffiliateOffer {
+  store: AffiliateStore;
+  label?: string;
+  url: string;
+  note?: string;
+}
+
+export interface Props {
+  offers: AffiliateOffer[];
+  priceRange?: string;
+  productName?: string;
+  compact?: boolean;
+  showDisclaimer?: boolean;
+}
+
+const {
+  offers,
+  priceRange,
+  productName,
+  compact = false,
+  showDisclaimer = true,
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    'not-prose rounded-xl border border-slate-200/90 bg-slate-50/90 dark:border-slate-800 dark:bg-slate-950/60',
+    compact ? 'p-3' : 'p-4',
+  ]}
+>
+  {priceRange && (
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        Estimativa de mercado
+      </span>
+      <span class="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-slate-900 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-700">
+        {priceRange}
+      </span>
+    </div>
+  )}
+
+  <div
+    class:list={[
+      'grid gap-2.5',
+      offers.length === 1
+        ? 'grid-cols-1'
+        : offers.length === 2
+          ? 'grid-cols-1 sm:grid-cols-2'
+          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+    ]}
+  >
+    {offers.map((offer) => {
+      const cfg = STORE_CONFIG[offer.store] ?? STORE_CONFIG.outro;
+      const ctaText = offer.label ?? cfg.defaultCta;
+      return (
+        <a
+          href={offer.url}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          aria-label={productName ? `${ctaText} — ${productName}` : ctaText}
+          class:list={[
+            'group inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-center text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900',
+            cfg.buttonClass,
+          ]}
+        >
+          <span>{ctaText}</span>
+          <svg
+            class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" x2="21" y1="14" y2="3" />
+          </svg>
+        </a>
+      );
+    })}
+  </div>
+
+  {offers.some((o) => o.note) && (
+    <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">
+      {offers
+        .filter((o) => o.note)
+        .map((o) => (
+          <span>• {STORE_CONFIG[o.store].name}: {o.note}</span>
+        ))}
+    </div>
+  )}
+
+  {showDisclaimer && (
+    <p class="mt-2.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+      Links de afiliados. Preços e estoque podem variar conforme o momento da consulta na loja.
+    </p>
+  )}
+</div>

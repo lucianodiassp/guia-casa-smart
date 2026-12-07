@@ -1,0 +1,38 @@
+---
+import type { ArticleEntry } from '../../lib/articles';
+import ArticleCard from './ArticleCard.astro';
+
+export interface Props {
+  articles: ArticleEntry[];
+  pillarName: string;
+}
+
+const { articles, pillarName } = Astro.props;
+---
+
+{articles.length > 0 && (
+  <section aria-labelledby="related-heading" class="mt-16 border-t border-slate-200 pt-12 dark:border-slate-800">
+    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+          Continue explorando
+        </p>
+        <h2 id="related-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Guias relacionados em {pillarName} e no portal
+        </h2>
+      </div>
+      <a
+        href="/busca"
+        class="text-sm font-semibold text-teal-700 hover:text-teal-900 dark:text-teal-400 dark:hover:text-teal-300"
+      >
+        Ver todos os guias →
+      </a>
+    </div>
+
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {articles.map((article) => (
+        <ArticleCard article={article} />
+      ))}
+    </div>
+  </section>
+)}

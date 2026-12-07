@@ -1,0 +1,40 @@
+{
+  "name": "Smart Lâmpada Wi-Fi Positivo Casa Inteligente (9W RGB+W)",
+  "brand": "Positivo Casa Inteligente",
+  "pillar": "automacao",
+  "badge": "Melhor Custo-Benefício",
+  "summary": "Lâmpada LED bivolt com branco quente, branco frio e 16 milhões de cores, homologada pela Anatel e com configuração rápida em português direto no app e na Alexa.",
+  "priceRange": "Faixa: R$ 45 – R$ 65",
+  "rating": 4.6,
+  "image": "/images/automacao/lampada-smart.webp",
+  "imageAlt": "Lâmpada LED Wi-Fi inteligente com iluminação branco quente",
+  "highlights": [
+    "Ajuste fino de temperatura de cor (2700K a 6500K) ideal para rotina de foco e descanso",
+    "Não exige hub dedicado: conecta direto no Wi-Fi 2,4 GHz",
+    "Homologada Anatel com suporte local no Brasil"
+  ],
+  "specs": {
+    "Potência / Fluxo": "9W (806 lúmens) — Soquete E27",
+    "Conectividade": "Wi-Fi 2,4 GHz + Bluetooth para pareamento",
+    "Compatibilidade": "Alexa, Google Assistente e app Tuya/Positivo",
+    "Tensão": "Bivolt automático (100–240V)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=smart+lampada+wifi+positivo+9w&tag=guiacasasmart-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/smart-lampada-wifi-positivo"
+    },
+    {
+      "store": "shopee",
+      "label": "Ver na Shopee",
+      "url": "https://shopee.com.br/search?keyword=smart+lampada+positivo"
+    }
+  ]
+}
+

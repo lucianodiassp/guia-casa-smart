@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/layout/ArticleCard.astro';
+import PillarIcon from '../components/layout/PillarIcon.astro';
+import SmartConsumptionCalculator from '../components/tools/SmartConsumptionCalculator.astro';
+import { getPublishedArticles } from '../lib/articles';
+import { PILLAR_LIST } from '../lib/pillars';
+import { SITE } from '../lib/site';
+
+const articles = await getPublishedArticles();
+const featuredArticles = articles.filter((a) => a.data.featured);
+const heroFeatured = featuredArticles[0] ?? articles[0];
+const countByPillar = PILLAR_LIST.reduce<Record<string, number>>((acc, pillar) => {
+  acc[pillar.slug] = articles.filter((a) => a.data.pillar === pillar.slug).length;
+  return acc;
+}, {});
+---
+
+<BaseLayout
+  title={SITE.defaultTitle}
+  description={SITE.defaultDescription}
+  canonicalPath="/"
+  pagefindIgnore={true}
+>
+  <!-- Hero Editorial com Busca Rápida -->
+  <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-teal-50/80 via-white to-slate-50 dark:border-slate-800 dark:from-teal-950/30 dark:via-slate-950 dark:to-slate-950">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white px-3.5 py-1 text-xs font-bold text-teal-800 shadow-2xs dark:border-teal-800 dark:bg-slate-900 dark:text-teal-300">
+          <span class="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+          Portal independente para a casa moderna no Brasil
+        </span>
+
+        <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+          Sua casa mais <span class="text-teal-700 dark:text-teal-400">inteligente</span>, prática e bem cuidada.
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          Guias passo a passo, comparativos técnicos e recomendações sinceras sobre automação com Alexa, cuidados com pets, garagem, pequenos consertos e utilidades domésticas.
+        </p>
+
+        <!-- Barra de Busca (direciona para /busca?q=...) -->
+        <form
+          action="/busca"
+          method="get"
+          role="search"
+          class="mx-auto mt-8 flex max-w-xl flex-col gap-2.5 sm:flex-row"
+        >
+          <label for="home-search" class="sr-only">Buscar guias, produtos ou soluções</label>
+          <div class="relative flex-1">
+            <svg
+              class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="home-search"
+              name="q"
+              type="search"
+              placeholder="Ex.: Alexa, lâmpada smart, bebedouro pet, robô aspirador..."
+              class="w-full rounded-xl border border-slate-300 bg-white py-3.5 pl-11 pr-4 text-sm text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500"
+            />
+          </div>
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+          >
+            Buscar guias
+          </button>
+        </form>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span>Populares:</span>
+          <a href="/busca?q=Alexa" class="rounded-full bg-white px-2.5 py-1 font-semibold text-slate-700 ring-1 ring-slate-200 hover:text-teal-700 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800">
+            Alexa
+          </a>
+          <a href="/busca?q=pets" class="rounded-full bg-white px-2.5 py-1 font-semibold text-slate-700 ring-1 ring-slate-200 hover:text-teal-700 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800">
+            Pets em casa
+          </a>
+          <a href="/busca?q=tomada" class="rounded-full bg-white px-2.5 py-1 font-semibold text-slate-700 ring-1 ring-slate-200 hover:text-teal-700 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800">
+            Tomada 16A
+          </a>
+          <a href="/busca?q=bebedouro" class="rounded-full bg-white px-2.5 py-1 font-semibold text-slate-700 ring-1 ring-slate-200 hover:text-teal-700 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800">
+            Bebedouro fonte
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grade dos 5 Pilares -->
+  <section aria-labelledby="pilares-heading" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+          Explore por assunto
+        </p>
+        <h2 id="pilares-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          Os 5 pilares do Guia Casa Smart
+        </h2>
+      </div>
+      <a
+        href="/busca"
+        class="text-sm font-semibold text-teal-700 hover:text-teal-900 dark:text-teal-400 dark:hover:text-teal-300"
+      >
+        Abrir busca avançada →
+      </a>
+    </div>
+
+    <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {PILLAR_LIST.map((pillar) => {
+        const count = countByPillar[pillar.slug] ?? 0;
+        return (
+          <a
+            href={`/categoria/${pillar.slug}`}
+            class="group flex flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-600"
+          >
+            <div class="flex items-center justify-between">
+              <span class:list={['flex h-11 w-11 items-center justify-center rounded-xl transition-transform group-hover:scale-105', pillar.iconBgClass]}>
+                <PillarIcon name={pillar.icon} class="h-5 w-5" />
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                {count === 0 ? 'Em breve' : `${count} ${count === 1 ? 'guia' : 'guias'}`}
+              </span>
+            </div>
+            <h3 class="mt-4 text-base font-extrabold text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-400">
+              {pillar.shortName}
+            </h3>
+            <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              {pillar.tagline}
+            </p>
+            <span class="mt-4 text-xs font-bold text-teal-700 dark:text-teal-400">
+              Explorar →
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Guias em Destaque -->
+  {heroFeatured && (
+    <section aria-labelledby="destaque-heading" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+          Escolha da Redação
+        </p>
+        <h2 id="destaque-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          Guia em Destaque
+        </h2>
+      </div>
+      <ArticleCard article={heroFeatured} featured={true} />
+    </section>
+  )}
+
+  <!-- Últimos Guias e Reviews -->
+  <section aria-labelledby="ultimos-heading" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+          Publicações Recentes
+        </p>
+        <h2 id="ultimos-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          Guias práticos e comparativos
+        </h2>
+      </div>
+    </div>
+
+    <div class="mt-7 grid gap-6 md:grid-cols-2">
+      {articles.map((article) => (
+        <ArticleCard article={article} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Micro-ferramenta Interativa -->
+  <section aria-labelledby="ferramenta-heading" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div class="mb-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+        Ferramenta Gratuita
+      </p>
+      <h2 id="ferramenta-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+        Quanto custa manter uma casa inteligente ligada?
+      </h2>
+    </div>
+    <SmartConsumptionCalculator />
+  </section>
+
+  <!-- Bloco de Confiança / Como Avaliamos -->
+  <section aria-labelledby="metodologia-heading" class="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-slate-200 bg-white p-8 shadow-xs sm:p-10 dark:border-slate-800 dark:bg-slate-900">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+          Compromisso com o Leitor
+        </p>
+        <h2 id="metodologia-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          Como escolhemos e avaliamos cada recomendação
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+          Não indicamos produtos apenas por ficha técnica bonita. Avaliamos compatibilidade com a rede elétrica brasileira, homologação Anatel, custo de manutenção e relatos de durabilidade.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-100 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-sm font-extrabold text-teal-800 dark:bg-teal-900/60 dark:text-teal-300">
+            01
+          </span>
+          <h3 class="mt-4 text-base font-bold text-slate-900 dark:text-white">
+            Foco no cenário brasileiro
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Conferimos padrão de tomadas (NBR 14136), tensão bivolt, suporte oficial no Brasil e disponibilidade real nas grandes lojas.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-100 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-sm font-extrabold text-amber-900 dark:bg-amber-900/60 dark:text-amber-300">
+            02
+          </span>
+          <h3 class="mt-4 text-base font-bold text-slate-900 dark:text-white">
+            Prós e contras sem maquiagem
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Todo guia traz pontos de atenção claros e alternativas econômicas para você comprar exatamente o que resolve seu problema.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-100 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-sm font-extrabold text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-300">
+            03
+          </span>
+          <h3 class="mt-4 text-base font-bold text-slate-900 dark:text-white">
+            Independência editorial total
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Os links de afiliados financiam o portal sem alterar sua experiência nem influenciar a ordem das nossas recomendações.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="/sobre"
+          class="inline-flex items-center rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+        >
+          Ler sobre o portal
+        </a>
+        <a
+          href="/aviso-afiliados"
+          class="inline-flex items-center rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:text-slate-200 dark:hover:border-teal-500"
+        >
+          Política de afiliados
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

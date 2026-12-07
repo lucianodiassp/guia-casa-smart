@@ -1,0 +1,40 @@
+{
+  "name": "Robô Aspirador Smart com Mapeamento LiDAR e Filtro HEPA",
+  "brand": "KaBuM! Smart 700 / LiDAR",
+  "pillar": "pet",
+  "badge": "Melhor Contra Pelos no Chão",
+  "summary": "Aspirador robô com navegação a laser (LiDAR) que mapeia a planta da casa, evita tigelas de água usando zonas restritas no app e recolhe pelos finos todos os dias.",
+  "priceRange": "Faixa: R$ 1.250 – R$ 1.650",
+  "rating": 4.8,
+  "image": "/images/pet/robo-aspirador.webp",
+  "imageAlt": "Robô aspirador inteligente cinza escuro com sensor LiDAR superior",
+  "highlights": [
+    "Zonas proibidas no mapa protegem comedouros, fontes de água e tapetes higiênicos",
+    "Filtro HEPA lavável retém poeira fina, ácaros e pelos soltos",
+    "Agendamento automático integrado à Alexa para limpar enquanto você sai para passear"
+  ],
+  "specs": {
+    "Navegação": "Laser LiDAR 360° com mapa por cômodo",
+    "Sucção": "2.600 Pa a 3.000 Pa (3 níveis)",
+    "Filtragem": "Filtro HEPA de alta eficiência",
+    "Autonomia": "Até 120 minutos com retorno automático à base"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=robo+aspirador+lidar+filtro+hepa&tag=guiacasasmart-20"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/robo+aspirador+lidar/"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/robo-aspirador-mapeamento-lidar"
+    }
+  ]
+}
+

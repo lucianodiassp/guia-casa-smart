@@ -1,0 +1,40 @@
+{
+  "name": "Smart Controle Universal IR Intelbras IZY Connect",
+  "brand": "Intelbras",
+  "pillar": "automacao",
+  "badge": "Essencial para Ar-Condicionado e TV",
+  "summary": "Centraliza controles infravermelhos de ar-condicionado split, TVs e home theaters antigos em um único aparelho, permitindo ligar o ar pelo celular ou por voz na Alexa.",
+  "priceRange": "Faixa: R$ 90 – R$ 135",
+  "rating": 4.7,
+  "image": "/images/automacao/controle-ir.webp",
+  "imageAlt": "Controle remoto universal infravermelho inteligente redondo preto fosco",
+  "highlights": [
+    "Emissão infravermelha 360° que alcança todos os aparelhos do mesmo cômodo",
+    "Grande biblioteca de marcas de ar-condicionado vendidas no Brasil (LG, Midea, Samsung, Gree, Consul)",
+    "Permite criar rotinas combinadas com o sensor de temperatura do Echo Dot"
+  ],
+  "specs": {
+    "Cobertura IR": "360° até 8 metros (sem barreiras físicas)",
+    "Conectividade": "Wi-Fi 2,4 GHz",
+    "Compatibilidade": "Alexa, Google Assistente e app IZY Smart",
+    "Alimentação": "Micro USB 5V (fonte inclusa)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=smart+controle+universal+intelbras+izy&tag=guiacasasmart-20"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/smart+controle+universal+intelbras/"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/smart-controle-universal-intelbras"
+    }
+  ]
+}
+

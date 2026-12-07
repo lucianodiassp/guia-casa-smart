@@ -1,0 +1,41 @@
+{
+  "name": "Echo Dot (5ª Geração) com Alexa",
+  "brand": "Amazon",
+  "pillar": "automacao",
+  "badge": "Melhor Escolha Geral",
+  "summary": "A porta de entrada mais confiável para automação residencial no Brasil. Combina microfones precisos, sensor de temperatura integrado e excelente integração com rotinas da Alexa.",
+  "priceRange": "Faixa: R$ 320 – R$ 430",
+  "rating": 4.8,
+  "image": "/images/automacao/echo-dot.webp",
+  "imageAlt": "Caixa de som inteligente esférica Echo Dot na cor grafite",
+  "highlights": [
+    "Sensor de temperatura nativo para disparar rotinas de ventilador ou ar-condicionado",
+    "Compatível com Matter e com a maioria dos dispositivos Wi-Fi vendidos no Brasil",
+    "Áudio encorpado para quartos, escritórios e salas compactas"
+  ],
+  "specs": {
+    "Conectividade": "Wi-Fi Dual Band, Bluetooth e Matter",
+    "Sensor Integrado": "Temperatura ambiente e detecção de movimento por ultrassom",
+    "Compatibilidade": "Alexa (iOS e Android)",
+    "Alimentação": "Bivolt (100–240V)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=echo+dot+5+geracao&tag=guiacasasmart-20",
+      "note": "Entrega Prime e garantia oficial"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/echo-dot-5-geracao"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/echo+dot+5+geracao/"
+    }
+  ]
+}
+

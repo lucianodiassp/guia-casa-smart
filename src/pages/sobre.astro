@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import { PILLAR_LIST } from '../lib/pillars';
+import { SITE } from '../lib/site';
+
+const breadcrumbs = [
+  { name: 'Início', href: '/' },
+  { name: 'Sobre nós', href: '/sobre' },
+];
+---
+
+<BaseLayout
+  title="Sobre o Guia Casa Smart"
+  description="Conheça a missão, a metodologia de avaliação e os pilares editoriais do Guia Casa Smart (guiacasasmart.com)."
+  canonicalPath="/sobre"
+  breadcrumbs={breadcrumbs}
+  pagefindIgnore={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-slate-200 pb-8 dark:border-slate-800">
+      <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+        Institucional
+      </p>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        Sobre o {SITE.name}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+        Ajudamos pessoas reais a escolherem soluções inteligentes, duráveis e com bom custo-benefício para transformar a rotina da casa no Brasil — sem jargões técnicos desnecessários.
+      </p>
+    </header>
+
+    <div class="prose-article mt-8">
+      <h2>Nossa missão</h2>
+      <p>
+        Escolher um dispositivo de automação, um bebedouro para seu gato, uma ferramenta para pequenos consertos ou um acessório para o carro não deveria exigir horas lendo fichas técnicas confusas ou avaliações duvidosas.
+      </p>
+      <p>
+        O <strong>Guia Casa Smart</strong> nasceu para ser um portal prático, direto e confiável. Reunimos tutoriais passo a passo, comparativos claros e recomendações pensadas especificamente para a realidade brasileira: tensão 110V/220V ou bivolt, tomadas padrão NBR 14136, homologação Anatel, assistência local e preço justo.
+      </p>
+
+      <h2>Nossos 5 pilares editoriais</h2>
+      <ul>
+        {PILLAR_LIST.map((pillar) => (
+          <li>
+            <strong>
+              <a href={`/categoria/${pillar.slug}`}>{pillar.name}:</a>
+            </strong>{' '}
+            {pillar.description}
+          </li>
+        ))}
+      </ul>
+
+      <h2>Como elaboramos nossos guias e reviews</h2>
+      <ol>
+        <li>
+          <strong>Pesquisa de especificações reais:</strong> conferimos manuais oficiais, certificação Anatel, protocolos de conexão (Wi-Fi 2,4 GHz, Zigbee, Matter) e limites de potência elétrica.
+        </li>
+        <li>
+          <strong>Avaliação de cenário doméstico:</strong> priorizamos soluções fáceis de instalar e manter no dia a dia — inclusive para quem nunca automatizou um cômodo antes.
+        </li>
+        <li>
+          <strong>Análise de custo total:</strong> consideramos não apenas o valor de compra, mas também consumo elétrico, filtros de reposição e vida útil esperada.
+        </li>
+        <li>
+          <strong>Atualização contínua:</strong> revisamos nossos artigos periodicamente para substituir modelos fora de linha e refletir novidades relevantes do mercado brasileiro.
+        </li>
+      </ol>
+
+      <h2>Independência e sustentabilidade</h2>
+      <p>
+        O conteúdo do {SITE.name} é 100% gratuito para os leitores. Financiamos nossa operação por meio de links de afiliados em lojas confiáveis como Amazon, Mercado Livre, Shopee e Magalu. Nenhuma marca pode pagar para garantir destaque positivo ou alterar nossos prós e contras. Leia todos os detalhes no nosso <a href="/aviso-afiliados">Aviso de Afiliados</a>.
+      </p>
+
+      <h2>Fale com nossa equipe</h2>
+      <p>
+        Tem sugestão de pauta, dúvida técnica ou encontrou alguma informação que precisa ser atualizada? Acesse nossa <a href="/contato">página de contato</a> ou envie um e-mail para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

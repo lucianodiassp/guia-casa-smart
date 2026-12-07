@@ -1,0 +1,40 @@
+{
+  "name": "Alimentador Automático Smart Wi-Fi 4L com Tigela Inox",
+  "brand": "Ekaza / Pet Smart",
+  "pillar": "pet",
+  "badge": "Ideal para Rotina de Trabalho",
+  "summary": "Programa até 6 refeições por dia com controle exato de porções pelo celular, gravação de recado de voz e backup a pilhas caso falte energia elétrica.",
+  "priceRange": "Faixa: R$ 310 – R$ 440",
+  "rating": 4.7,
+  "image": "/images/pet/alimentador-pet.webp",
+  "imageAlt": "Alimentador automático inteligente branco com tigela de aço inox para pets",
+  "highlights": [
+    "Dupla alimentação (tomada USB + pilhas de emergência) garante a refeição mesmo sem luz",
+    "Vedação com compartimento para sílica gel mantém a ração crocante e sem formigas",
+    "Integração com app Smart Life/Tuya para alertas de nível baixo ou liberação manual remota"
+  ],
+  "specs": {
+    "Capacidade do Reservatório": "4 litros (aprox. 1,6 kg de ração seca)",
+    "Programação": "Até 6 refeições/dia com ajuste em porções de ~10g",
+    "Tigela": "Aço inoxidável removível",
+    "Backup de Energia": "3 pilhas tipo D (não inclusas)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=alimentador+automatico+pet+wifi+4l+inox&tag=guiacasasmart-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/alimentador-automatico-pet-wifi"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/alimentador+automatico+pet+wifi/"
+    }
+  ]
+}
+

@@ -1,0 +1,194 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { ArticleEntry } from '../lib/articles';
+import { getArticleHref } from '../lib/articles';
+import { formatDatePtBR } from '../lib/format';
+import { getPillar } from '../lib/pillars';
+import { calculateReadingTime } from '../lib/reading-time';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import TableOfContents from '../components/layout/TableOfContents.astro';
+import AuthorBox from '../components/layout/AuthorBox.astro';
+import RelatedArticles from '../components/layout/RelatedArticles.astro';
+import FAQSection from '../components/layout/FAQSection.astro';
+import AffiliateDisclosure from '../components/affiliate/AffiliateDisclosure.astro';
+
+export interface Props {
+  article: ArticleEntry;
+  headings: MarkdownHeading[];
+  relatedArticles: ArticleEntry[];
+}
+
+const { article, headings, relatedArticles } = Astro.props;
+const { data } = article;
+const pillar = getPillar(data.pillar);
+const readingTime = calculateReadingTime(article.body, data.readingTimeOverride);
+const articleHref = getArticleHref(article);
+
+const breadcrumbs = [
+  { name: 'Início', href: '/' },
+  { name: pillar.shortName, href: `/categoria/${pillar.slug}` },
+  { name: data.title, href: articleHref },
+];
+
+// Inclui a seção de FAQ no TOC se houver perguntas frequentes no frontmatter
+const tocHeadings: MarkdownHeading[] =
+  data.faqs.length > 0
+    ? [
+        ...headings,
+        {
+          depth: 2,
+          slug: 'perguntas-frequentes',
+          text: 'Perguntas Frequentes',
+        },
+      ]
+    : headings;
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  canonicalPath={articleHref}
+  image={data.cover}
+  imageAlt={data.coverAlt}
+  type="article"
+  publishedTime={data.publishedDate}
+  modifiedTime={data.updatedDate}
+  authorName={data.author.name}
+  section={pillar.name}
+  tags={data.tags}
+  breadcrumbs={breadcrumbs}
+  faqs={data.faqs}
+>
+  <article
+    class="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 lg:px-8 lg:pt-10"
+    data-pagefind-body
+  >
+    <!-- Metadados ocultos para filtros do Pagefind -->
+    <span class="hidden" data-pagefind-filter="pilar">{pillar.shortName}</span>
+    <span class="hidden" data-pagefind-meta="pilar">{pillar.name}</span>
+
+    <Breadcrumbs items={breadcrumbs} />
+
+    <!-- Cabeçalho do Artigo -->
+    <header class="max-w-4xl">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a
+          href={`/categoria/${pillar.slug}`}
+          class:list={[
+            'inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold transition-opacity hover:opacity-85',
+            pillar.badgeClass,
+          ]}
+        >
+          {pillar.name}
+        </a>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          {readingTime.label}
+        </span>
+      </div>
+
+      <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-[2.65rem] dark:text-white">
+        {data.title}
+      </h1>
+
+      <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+        {data.description}
+      </p>
+
+      <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-slate-200 py-3.5 text-xs font-medium text-slate-600 sm:text-sm dark:border-slate-800 dark:text-slate-400">
+        <span>
+          Por <strong class="font-semibold text-slate-900 dark:text-slate-100">{data.author.name}</strong>
+        </span>
+        <span aria-hidden="true" class="text-slate-300 dark:text-slate-700">|</span>
+        <span>
+          Publicado em{' '}
+          <time datetime={data.publishedDate.toISOString()} class="font-semibold text-slate-800 dark:text-slate-200">
+            {formatDatePtBR(data.publishedDate)}
+          </time>
+        </span>
+        {data.updatedDate && (
+          <>
+            <span aria-hidden="true" class="text-slate-300 dark:text-slate-700">|</span>
+            <span class="inline-flex items-center gap-1 rounded-md bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-800 dark:bg-teal-950/80 dark:text-teal-300">
+              Atualizado em{' '}
+              <time datetime={data.updatedDate.toISOString()}>
+                {formatDatePtBR(data.updatedDate)}
+              </time>
+            </span>
+          </>
+        )}
+      </div>
+    </header>
+
+    <!-- Grid Principal: Conteúdo + Sidebar TOC -->
+    <div class="mt-8 grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-8 xl:col-span-8">
+        <!-- Capa do Artigo -->
+        <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <img
+            src={data.cover}
+            alt={data.coverAlt}
+            width="1280"
+            height="720"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="aspect-video w-full object-cover"
+          />
+        </figure>
+
+        <!-- Aviso de Transparência de Afiliados -->
+        {data.affiliateNotice && <AffiliateDisclosure />}
+
+        <!-- TOC Mobile (sanfona) -->
+        <TableOfContents headings={tocHeadings} variant="mobile" />
+
+        <!-- Corpo MDX -->
+        <div class="prose-article mt-6">
+          <slot />
+        </div>
+
+        <!-- Seção de FAQs (sincronizada com Schema FAQPage) -->
+        <FAQSection faqs={data.faqs} />
+
+        <!-- Tags -->
+        {data.tags.length > 0 && (
+          <div class="mt-10 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-6 dark:border-slate-800">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Tópicos:
+            </span>
+            {data.tags.map((tag) => (
+              <a
+                href={`/busca?q=${encodeURIComponent(tag)}`}
+                class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition-colors hover:border-teal-400 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-600 dark:hover:text-teal-300"
+              >
+                #{tag}
+              </a>
+            ))}
+          </div>
+        )}
+
+        <!-- Box do Autor (E-E-A-T) -->
+        <AuthorBox
+          name={data.author.name}
+          role={data.author.role}
+          bio={data.author.bio}
+        />
+      </div>
+
+      <!-- Sidebar Desktop -->
+      <div class="lg:col-span-4 xl:col-span-4">
+        <TableOfContents headings={tocHeadings} variant="desktop" />
+      </div>
+    </div>
+
+    <!-- Artigos Relacionados -->
+    <div data-pagefind-ignore="all">
+      <RelatedArticles articles={relatedArticles} pillarName={pillar.shortName} />
+    </div>
+  </article>
+</BaseLayout>

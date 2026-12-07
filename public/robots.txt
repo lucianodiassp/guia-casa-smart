@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Bloquear indexação de resultados internos de busca vazios
+Disallow: /busca?
+
+Sitemap: https://guiacasasmart.com/sitemap-index.xml

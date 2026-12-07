@@ -1,0 +1,120 @@
+---
+import { getEntry } from 'astro:content';
+import { STORE_CONFIG, type AffiliateStore } from '../../lib/format';
+
+export interface ComparisonRow {
+  /** Opcional: carrega nome, badge, faixa de preço e oferta principal da collection produtos */
+  productId?: string;
+  name?: string;
+  badge?: string;
+  highlighted?: boolean;
+  values: string[];
+  ctaUrl?: string;
+  ctaLabel?: string;
+  ctaStore?: AffiliateStore;
+}
+
+export interface Props {
+  title?: string;
+  caption?: string;
+  columns: string[];
+  rows: ComparisonRow[];
+}
+
+const { title, caption, columns, rows } = Astro.props;
+
+const resolvedRows = await Promise.all(
+  rows.map(async (row) => {
+    const entry = row.productId ? await getEntry('produtos', row.productId) : undefined;
+    const primaryOffer = entry?.data.offers[0];
+    return {
+      name: row.name ?? entry?.data.name ?? 'Item',
+      badge: row.badge ?? entry?.data.badge,
+      highlighted: row.highlighted ?? false,
+      values: row.values,
+      ctaUrl: row.ctaUrl ?? primaryOffer?.url,
+      ctaStore: row.ctaStore ?? primaryOffer?.store ?? 'amazon',
+      ctaLabel:
+        row.ctaLabel ??
+        (primaryOffer ? STORE_CONFIG[primaryOffer.store].name : 'Ver oferta'),
+    };
+  }),
+);
+---
+
+<section aria-label={title ?? 'Tabela comparativa'} class="not-prose my-8">
+  {title && (
+    <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+      <h3 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+        {title}
+      </h3>
+      <span class="text-xs font-medium text-slate-500 md:hidden dark:text-slate-400">
+        Deslize lateralmente →
+      </span>
+    </div>
+  )}
+
+  <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+    <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+      {caption && <caption class="sr-only">{caption}</caption>}
+      <thead>
+        <tr class="border-b border-slate-200 bg-slate-50 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-300">
+          <th scope="col" class="px-4 py-3.5">Produto</th>
+          {columns.map((col) => (
+            <th scope="col" class="px-4 py-3.5">{col}</th>
+          ))}
+          <th scope="col" class="px-4 py-3.5 text-right">Oferta</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        {resolvedRows.map((row) => {
+          const storeCfg = STORE_CONFIG[row.ctaStore] ?? STORE_CONFIG.outro;
+          return (
+            <tr
+              class:list={[
+                'transition-colors',
+                row.highlighted
+                  ? 'bg-teal-50/60 hover:bg-teal-50 dark:bg-teal-950/30 dark:hover:bg-teal-950/50'
+                  : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40',
+              ]}
+            >
+              <th scope="row" class="px-4 py-4 font-bold text-slate-900 dark:text-white">
+                <div class="flex flex-col gap-1">
+                  {row.badge && (
+                    <span class="inline-flex w-fit rounded-md bg-teal-700 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white dark:bg-teal-600">
+                      {row.badge}
+                    </span>
+                  )}
+                  <span class="leading-snug">{row.name}</span>
+                </div>
+              </th>
+
+              {row.values.map((val) => (
+                <td class="px-4 py-4 text-slate-700 dark:text-slate-300">
+                  {val}
+                </td>
+              ))}
+
+              <td class="px-4 py-4 text-right">
+                {row.ctaUrl && (
+                  <a
+                    href={row.ctaUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    class:list={[
+                      'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors',
+                      storeCfg.buttonClass,
+                    ]}
+                  >
+                    {row.ctaLabel}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</section>

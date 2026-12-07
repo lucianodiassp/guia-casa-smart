@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import { SITE } from '../lib/site';
+
+const breadcrumbs = [
+  { name: 'Início', href: '/' },
+  { name: 'Aviso de Afiliados', href: '/aviso-afiliados' },
+];
+---
+
+<BaseLayout
+  title="Aviso de Afiliados e Transparência"
+  description="Entenda como funcionam os links de afiliados no Guia Casa Smart e nosso compromisso com recomendações independentes."
+  canonicalPath="/aviso-afiliados"
+  breadcrumbs={breadcrumbs}
+  pagefindIgnore={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-slate-200 pb-8 dark:border-slate-800">
+      <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+        Transparência Editorial
+      </p>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        Aviso de Afiliados
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        Acreditamos que confiança se constrói com clareza total sobre como o portal é financiado.
+      </p>
+    </header>
+
+    <div class="prose-article mt-8">
+      <h2>Como funcionam os links de afiliados</h2>
+      <p>
+        O <strong>{SITE.name}</strong> ({SITE.domain}) participa de programas de marketing de afiliados com varejistas e marketplaces confiáveis no Brasil, incluindo:
+      </p>
+      <ul>
+        <li><strong>Programa de Associados da Amazon Brasil</strong> — como Associado da Amazon, o Guia Casa Smart ganha com compras qualificadas;</li>
+        <li><strong>Programa de Afiliados do Mercado Livre</strong>;</li>
+        <li><strong>Programa de Afiliados da Shopee Brasil</strong>;</li>
+        <li><strong>Parceiro Magalu</strong> e outras lojas especializadas quando relevantes ao guia.</li>
+      </ul>
+
+      <p>
+        Quando você clica em um botão de loja ou link de produto em nossos artigos (todos identificados tecnicamente com os atributos <code>rel="nofollow sponsored"</code>) e conclui uma compra, podemos receber uma pequena comissão paga diretamente pela loja. <strong>Você não paga absolutamente nada a mais por isso</strong> — o preço, o frete e as condições de pagamento continuam exatamente os mesmos.
+      </p>
+
+      <h2>Nossa independência editorial</h2>
+      <p>
+        As comissões de afiliados servem exclusivamente para custear hospedagem, pesquisa técnica, manutenção do portal e produção de novos guias gratuitos. Seguimos três regras inegociáveis:
+      </p>
+      <ol>
+        <li>
+          <strong>Não vendemos espaço de recomendação:</strong> um produto só aparece nos nossos comparativos se fizer sentido técnico e prático para o leitor.
+        </li>
+        <li>
+          <strong>Apontamos limitações reais:</strong> todo review destaca pontos de atenção (contras) e cenários em que o produto <em>não</em> é a melhor compra.
+        </li>
+        <li>
+          <strong>Múltiplas lojas sempre que possível:</strong> oferecemos botões para mais de um varejista para que você compare frete, parcelamento e reputação do vendedor antes de decidir.
+        </li>
+      </ol>
+
+      <h2>Sobre preços e disponibilidade</h2>
+      <p>
+        Os valores nos marketplaces mudam com frequência em função de promoções, cupons e estoque. Por isso, evitamos exibir preços fixos garantidos e preferimos indicar <strong>faixas estimadas de mercado</strong>, convidando você a conferir o valor atualizado diretamente na loja parceira.
+      </p>
+
+      <h2>Dúvidas?</h2>
+      <p>
+        Se tiver qualquer pergunta sobre nossa política de transparência, entre em contato pelo e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ou pela nossa <a href="/contato">página de contato</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

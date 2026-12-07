@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Habilita dark mode por classe (.dark) além de respeitar preferência do sistema */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-brand-950: #042f2e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 selection:bg-teal-200 selection:text-teal-950 dark:selection:bg-teal-800 dark:selection:text-teal-50;
+  }
+
+  /* Foco visível acessível para navegação via teclado */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-600 dark:outline-teal-400;
+  }
+}
+
+/* Refinamentos tipográficos para artigos MDX */
+.prose-article {
+  @apply prose prose-slate dark:prose-invert max-w-none
+    prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-slate-900 dark:prose-headings:text-slate-50
+    prose-h2:mt-10 prose-h2:mb-4 prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:border-b prose-h2:border-slate-200 dark:prose-h2:border-slate-800 prose-h2:pb-2.5
+    prose-h3:mt-7 prose-h3:mb-3 prose-h3:text-xl sm:prose-h3:text-2xl
+    prose-p:leading-relaxed prose-p:text-slate-700 dark:prose-p:text-slate-300
+    prose-a:text-teal-700 dark:prose-a:text-teal-400 prose-a:font-medium prose-a:underline-offset-4 hover:prose-a:text-teal-900 dark:hover:prose-a:text-teal-300
+    prose-strong:text-slate-900 dark:prose-strong:text-slate-100
+    prose-li:text-slate-700 dark:prose-li:text-slate-300
+    prose-blockquote:border-l-4 prose-blockquote:border-teal-600 prose-blockquote:bg-teal-50/60 dark:prose-blockquote:bg-teal-950/30 prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-xl prose-blockquote:not-italic
+    prose-img:rounded-2xl prose-img:shadow-sm;
+}
+
+/* Customização do Pagefind UI para respeitar paleta Teal/Slate + Dark Mode */
+:root {
+  --pagefind-ui-scale: 0.95;
+  --pagefind-ui-primary: #0f766e;
+  --pagefind-ui-text: #1e293b;
+  --pagefind-ui-background: #ffffff;
+  --pagefind-ui-border: #cbd5e1;
+  --pagefind-ui-tag: #f0fdfa;
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 0.75rem;
+  --pagefind-ui-font: var(--font-sans);
+}
+
+.dark {
+  --pagefind-ui-primary: #2dd4bf;
+  --pagefind-ui-text: #f1f5f9;
+  --pagefind-ui-background: #0f172a;
+  --pagefind-ui-border: #334155;
+  --pagefind-ui-tag: #134e4a;
+}

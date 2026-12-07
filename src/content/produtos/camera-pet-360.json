@@ -1,0 +1,40 @@
+{
+  "name": "Câmera Interna Wi-Fi 360° Full HD com Áudio Bidirecional (Intelbras iM4 C)",
+  "brand": "Intelbras",
+  "pillar": "pet",
+  "badge": "Melhor Custo-Benefício Monitoramento",
+  "summary": "Permite acompanhar seu pet ao vivo pelo celular com visão panorâmica 360°, visão noturna nítida, alertas de movimento/som e áudio bidirecional para acalmá-lo à distância.",
+  "priceRange": "Faixa: R$ 210 – R$ 280",
+  "rating": 4.8,
+  "image": "/images/pet/camera-pet.webp",
+  "imageAlt": "Câmera interna Wi-Fi 360 graus branca compacta para monitoramento de pets",
+  "highlights": [
+    "Rastreamento automático (Auto Tracking) acompanha o pet pelo cômodo",
+    "Gravação local em cartão microSD (sem obrigatoriedade de assinatura mensal na nuvem)",
+    "Modo privacidade físico oculta a lente com um toque quando você chega em casa"
+  ],
+  "specs": {
+    "Resolução": "Full HD 1080p com visão noturna IR até 10m",
+    "Movimento": "Pan 355° / Tilt 85° (cobertura 360°)",
+    "Áudio": "Bidirecional (microfone + alto-falante integrados)",
+    "Armazenamento": "Cartão microSD até 256 GB ou nuvem Mibo Cloud"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=camera+intelbras+im4+c+360&tag=guiacasasmart-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/camera-intelbras-im4-c"
+    },
+    {
+      "store": "shopee",
+      "label": "Ver na Shopee",
+      "url": "https://shopee.com.br/search?keyword=camera+intelbras+im4"
+    }
+  ]
+}
+
