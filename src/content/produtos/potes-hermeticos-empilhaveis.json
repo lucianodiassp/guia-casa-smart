@@ -1,0 +1,39 @@
+{
+  "name": "Kit Potes Herméticos Empilháveis Transparentes (Ou Block / Electrolux)",
+  "brand": "Ou / Electrolux",
+  "pillar": "utilidades",
+  "badge": "Melhor para Organização",
+  "summary": "Anel de vedação em silicone mantém biscoitos, café, grãos e farinhas secos por muito mais tempo, enquanto o formato modular transparente libera espaço real na despensa.",
+  "priceRange": "Faixa: R$ 110 – R$ 210",
+  "rating": 4.8,
+  "image": "/images/utilidades/potes-hermeticos.webp",
+  "imageAlt": "Conjunto de potes herméticos transparentes empilháveis com tampas verde-petróleo",
+  "highlights": [
+    "Vedação hermética bloqueia umidade, evita mofo e impede entrada de formigas/carunchos",
+    "Design modular quadrado empilha firme sem desperdiçar cantos do armário",
+    "Transparência facilita saber exatamente o que falta antes de ir ao mercado"
+  ],
+  "specs": {
+    "Material": "Acrílico / Poliestireno livre de BPA com anel de silicone",
+    "Vedação": "Hermética (tampa com borracha perimetral)",
+    "Formatos Comuns": "Kits de 4 a 6 peças (450 ml a 2,2 L)",
+    "Limpeza": "Lavagem manual com esponja macia (preserva a transparência)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=kit+potes+hermeticos+empilhaveis+ou+block&tag=guiacasasmart-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/kit-potes-hermeticos-empilhaveis-despensa"
+    },
+    {
+      "store": "shopee",
+      "label": "Ver na Shopee",
+      "url": "https://shopee.com.br/search?keyword=kit+potes+hermeticos+empilhaveis+block"
+    }
+  ]
+}

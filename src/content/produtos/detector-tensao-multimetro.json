@@ -1,0 +1,39 @@
+{
+  "name": "Multímetro Digital com Detector de Tensão Sem Contato (Minipa / Hikari)",
+  "brand": "Minipa / Hikari",
+  "pillar": "consertos",
+  "badge": "Segurança em Elétrica Básica",
+  "summary": "Essencial antes de trocar qualquer tomada, interruptor ou chuveiro: confirma com segurança se o fio está desligado, identifica fase/neutro e testa pilhas, cabos e fontes.",
+  "priceRange": "Faixa: R$ 75 – R$ 145",
+  "rating": 4.8,
+  "image": "/images/consertos/multimetro-detector.webp",
+  "imageAlt": "Multímetro digital com capa protetora laranja e tela LCD",
+  "highlights": [
+    "Mede tensão AC (127V/220V), DC (pilhas e baterias automotivas) e continuidade com bip sonoro",
+    "Capa protetora emborrachada evita danos em pequenas quedas",
+    "Ajuda a confirmar se a tomada tem aterramento ou queda de tensão"
+  ],
+  "specs": {
+    "Medições": "Tensão AC/DC, Resistência, Continuidade (bip) e Diodo",
+    "Categoria de Segurança": "CAT II / CAT III (uso residencial seguro)",
+    "Visor": "LCD digital de fácil leitura",
+    "Alimentação": "Bateria 9V ou pilhas AAA"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=multimetro+digital+minipa+hikari&tag=guiacasasmart-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/multimetro-digital-minipa-cat-iii"
+    },
+    {
+      "store": "shopee",
+      "label": "Ver na Shopee",
+      "url": "https://shopee.com.br/search?keyword=multimetro+digital+minipa"
+    }
+  ]
+}

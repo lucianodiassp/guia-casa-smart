@@ -1,0 +1,40 @@
+{
+  "name": "Fritadeira Elétrica Air Fryer Digital 5L Cesto Quadrado (Mondial / Philips Walita)",
+  "brand": "Mondial / Philips Walita",
+  "pillar": "utilidades",
+  "badge": "Melhor Escolha na Cozinha",
+  "summary": "O cesto quadrado de 5 litros acomoda muito melhor filés, legumes e pães de queijo sem empilhar comida, com painel digital preciso e antiaderente fácil de lavar.",
+  "priceRange": "Faixa: R$ 360 – R$ 540",
+  "rating": 4.8,
+  "image": "/images/utilidades/air-fryer-5l.webp",
+  "imageAlt": "Fritadeira elétrica air fryer digital preta fosca com painel luminoso",
+  "highlights": [
+    "Cesto quadrado aproveita até 25% mais área útil que cestos redondos da mesma litragem",
+    "Timer de 60 minutos com desligamento automático e aviso sonoro",
+    "Reduz drasticamente fumaça, gordura na cozinha e tempo de preparo no dia a dia"
+  ],
+  "specs": {
+    "Capacidade": "5 litros (ideal para 2 a 4 pessoas)",
+    "Potência": "1900W (escolha 127V ou 220V conforme sua tomada 20A)",
+    "Temperatura": "80 °C a 200 °C com controle digital",
+    "Revestimento": "Antiaderente removível"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=air+fryer+digital+5+litros+cesto+quadrado&tag=guiacasasmart-20",
+      "note": "Confira a voltagem (127V ou 220V) antes de fechar"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/air+fryer+digital+5+litros/"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/air-fryer-digital-5l-cesto-quadrado"
+    }
+  ]
+}

@@ -59,6 +59,8 @@ const ogImageUrl = image.startsWith('http')
 
 const ga4Id = import.meta.env.PUBLIC_GA4_ID;
 const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION;
 
 // Schema JSON-LD: WebSite / Organization
 const websiteSchema = {
@@ -152,6 +154,9 @@ const breadcrumbSchema =
 <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
 <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+{gscVerification && (
+  <meta name="google-site-verification" content={gscVerification} />
+)}
 
 {noindex ? (
   <meta name="robots" content="noindex, follow" />
@@ -236,4 +241,11 @@ const breadcrumbSchema =
 )}
 {plausibleDomain && (
   <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>
+)}
+{adsenseClient && (
+  <script
+    async
+    src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+    crossorigin="anonymous"
+  ></script>
 )}

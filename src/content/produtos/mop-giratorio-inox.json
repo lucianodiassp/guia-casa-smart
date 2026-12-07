@@ -1,0 +1,39 @@
+{
+  "name": "Mop Giratório com Cesto em Aço Inox e Refil Microfibra (Flash Limp)",
+  "brand": "Flash Limp",
+  "pillar": "utilidades",
+  "badge": "Mais Durável na Limpeza",
+  "summary": "Substitui rodo e pano de chão sem precisar torcer com as mãos: o cesto centrífugo em aço inox dura anos sem rachar e a microfibra absorve sujeira fina sem riscar porcelanato.",
+  "priceRange": "Faixa: R$ 110 – R$ 165",
+  "rating": 4.7,
+  "image": "/images/utilidades/mop-giratorio-inox.webp",
+  "imageAlt": "Balde mop giratório verde-petróleo com cesto centrífugo em aço inox e cabo",
+  "highlights": [
+    "Cesto centrífugo em aço inox evita o principal defeito dos modelos baratos de plástico",
+    "Cabo telescópico articulado alcança embaixo de sofás, camas e armários",
+    "Refis de microfibra fáceis de encontrar e laváveis na máquina"
+  ],
+  "specs": {
+    "Capacidade do Balde": "12L total / 6L em uso",
+    "Material do Cesto": "Aço Inoxidável",
+    "Cabo": "Aço inox extensível até ~1,28 m",
+    "Refil": "Microfibra 100% lavável (encaixe padrão)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=mop+giratorio+flash+limp+cesto+inox&tag=guiacasasmart-20"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/mop+giratorio+flash+limp+inox/"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/mop-giratorio-flash-limp-cesto-inox"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Lavadora de Alta Pressão Compacta 1500W – 1750 PSI (WAP Ousada Plus)",
+  "brand": "WAP",
+  "pillar": "garagem",
+  "badge": "Melhor Custo-Benefício",
+  "summary": "Economiza até 80% de água em comparação com a mangueira comum e entrega pressão ideal para lavar carros, quintais, calçadas e muros sem ocupar espaço na garagem.",
+  "priceRange": "Faixa: R$ 420 – R$ 580",
+  "rating": 4.7,
+  "image": "/images/garagem/lavadora-pressao.webp",
+  "imageAlt": "Lavadora de alta pressão compacta amarela e preta com rodinhas",
+  "highlights": [
+    "Sistema Stop Total corta água e motor ao soltar o gatilho, aumentando a vida útil",
+    "Bico regulável (leque aberto para lataria e jato concentrado para pisos)",
+    "Alça e rodas integradas facilitam guardar em garagens pequenas"
+  ],
+  "specs": {
+    "Potência": "1500W (disponível em 127V ou 220V — atenção na escolha)",
+    "Pressão Máxima": "1750 PSI",
+    "Vazão": "342 L/h",
+    "Mangueira": "3 metros com engate rápido"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=lavadora+alta+pressao+wap+ousada+plus&tag=guiacasasmart-20"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/lavadora+alta+pressao+wap+ousada/"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/lavadora-alta-pressao-wap-ousada-plus"
+    }
+  ]
+}

@@ -94,15 +94,26 @@ Crie um arquivo em `src/content/artigos/<pilar>/<slug>.mdx` com frontmatter vali
 
 ## Variáveis de ambiente (`.env`)
 
-Copie `.env.example` para `.env` para configurar opcionalmente:
-- `PUBLIC_CONTACT_ENDPOINT` — endpoint Formspree/Web3Forms para o formulário de `/contato` (sem ele, o formulário usa fallback inteligente `mailto:contato@guiacasasmart.com`);
+Copie `.env.example` para `.env` (ou cadastre em **GitHub → Settings → Secrets and variables → Actions**) para ativar integrações sem alterar código:
+- `PUBLIC_WEB3FORMS_KEY` — chave gratuita do Web3Forms para o formulário de `/contato` (ou `PUBLIC_CONTACT_ENDPOINT` para Formspree/Basin; sem elas, usa fallback `mailto:contato@guiacasasmart.com`);
 - `PUBLIC_GA4_ID` — Google Analytics 4 (com anonimização de IP);
-- `PUBLIC_PLAUSIBLE_DOMAIN` — Plausible Analytics.
+- `PUBLIC_PLAUSIBLE_DOMAIN` — Plausible Analytics;
+- `PUBLIC_ADSENSE_CLIENT` — Publisher ID do Google AdSense (`ca-pub-...`);
+- `PUBLIC_GSC_VERIFICATION` — código de verificação do Google Search Console.
 
 ---
 
-## Deploy Estático (Hostinger / Cloudflare / Vercel / Netlify)
+## Deploy Automático na Hostinger via GitHub Actions
 
-O projeto gera saída 100% estática em `dist/` (incluindo `dist/.htaccess`, `dist/robots.txt`, `dist/sitemap-index.xml`, `dist/rss.xml` e `dist/pagefind/`):
-- **Hostinger (`public_html`):** execute `npm run build` e envie todo o conteúdo da pasta `dist/` (incluindo o arquivo oculto `.htaccess`) para `public_html`.
-- **CI/CD (Cloudflare Pages, Vercel, Netlify):** **Build command:** `npm run build` | **Output directory:** `dist`.
+O workflow `.github/workflows/deploy-hostinger.yml` roda automaticamente a cada `git push` na branch `main` (ou manualmente na aba **Actions** do GitHub): valida tipos/Zod, executa `npm run build` (Astro + Sitemap + Pagefind) e publica toda a pasta `dist/` (incluindo `.htaccess`) na Hostinger via FTP.
+
+Configure em **GitHub → Settings → Secrets and variables → Actions**:
+- **Secrets (obrigatórios):**
+  - `FTP_SERVER`: endereço IP ou hostname FTP da sua conta Hostinger (hPanel → Arquivos → Contas FTP)
+  - `FTP_USERNAME`: usuário FTP da Hostinger
+  - `FTP_PASSWORD`: senha FTP da Hostinger
+- **Variables (opcionais):**
+  - `FTP_SERVER_DIR`: diretório remoto (padrão `./`, pois a conta FTP principal da Hostinger geralmente já aponta direto para `public_html/`; altere para `./public_html/` se a conta apontar para a raiz)
+  - `FTP_PROTOCOL`: `ftp` (padrão) ou `ftps`
+  - `FTP_PORT`: `21` (padrão)
+  - `PUBLIC_GA4_ID`, `PUBLIC_ADSENSE_CLIENT`, `PUBLIC_GSC_VERIFICATION`, `PUBLIC_CONTACT_ENDPOINT` (e `PUBLIC_WEB3FORMS_KEY` como Secret).

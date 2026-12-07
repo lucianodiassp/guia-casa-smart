@@ -1,0 +1,39 @@
+{
+  "name": "Maleta de Ferramentas Manuais 110 Peças (Vonder / Tramontina)",
+  "brand": "Vonder / Tramontina",
+  "pillar": "consertos",
+  "badge": "Kit Base Indispensável",
+  "summary": "Reúne em uma maleta rígida organizada as ferramentas manuais que resolvem 90% dos imprevistos domésticos: chaves de fenda/Philips, alicates, chave inglesa, estilete, trena e soquetes.",
+  "priceRange": "Faixa: R$ 190 – R$ 320",
+  "rating": 4.7,
+  "image": "/images/consertos/maleta-ferramentas.webp",
+  "imageAlt": "Maleta rígida de ferramentas preta com travas amarelas",
+  "highlights": [
+    "Acabamento em aço cromo vanádio resiste muito mais que kits genéricos de baixo custo",
+    "Maleta com encaixes moldados impede perder chaves e pontas pela casa",
+    "Inclui alicate universal, bico meia-cana, chaves Allen e jogo de soquetes"
+  ],
+  "specs": {
+    "Material Principal": "Aço Cromo Vanádio com cabos emborrachados",
+    "Composição": "Chaves, alicates, catraca, soquetes, bits e chaves hexagonais",
+    "Armazenamento": "Maleta plástica rígida com travas",
+    "Indicação": "Manutenção residencial, móveis, hidráulica leve e bicicletas"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=maleta+ferramentas+vonder+110+pecas&tag=guiacasasmart-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/maleta-ferramentas-vonder-110-pecas"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/maleta+ferramentas+vonder+110/"
+    }
+  ]
+}

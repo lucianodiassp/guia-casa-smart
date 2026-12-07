@@ -1,0 +1,40 @@
+{
+  "name": "Parafusadeira e Furadeira de Impacto a Bateria 12V (Bosch GSB 120-LI)",
+  "brand": "Bosch",
+  "pillar": "consertos",
+  "badge": "Melhor Escolha Geral",
+  "summary": "A ferramenta elétrica mais versátil para se ter em casa: monta móveis sem esforço, instala prateleiras e suportes de TV em alvenaria leve e oferece controle de torque preciso.",
+  "priceRange": "Faixa: R$ 440 – R$ 620",
+  "rating": 4.9,
+  "image": "/images/consertos/parafusadeira-12v.webp",
+  "imageAlt": "Parafusadeira e furadeira a bateria 12V na cor azul-petróleo com bateria encaixada",
+  "highlights": [
+    "Função impacto permite furar paredes de tijolo e alvenaria leve para buchas 6mm e 8mm",
+    "20 níveis de torque evitam espanar parafusos em móveis de MDF/MDP",
+    "Bateria de íons de lítio 12V bivolt com excelente durabilidade e assistência nacional"
+  ],
+  "specs": {
+    "Tensão / Bateria": "12V Li-Ion (carregador bivolt 100–240V)",
+    "Torque Máximo": "30 Nm (duro) / 14 Nm (leve)",
+    "Mandril": "3/8\" (10 mm) de aperto rápido",
+    "Função Impacto": "Sim (perfuração em madeira, metal e alvenaria leve)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=parafusadeira+bosch+gsb+120+li&tag=guiacasasmart-20",
+      "note": "Verifique versão com 1 ou 2 baterias"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/parafusadeira-bosch-gsb-120-li"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/parafusadeira+bosch+gsb+120+li/"
+    }
+  ]
+}

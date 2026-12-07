@@ -1,0 +1,39 @@
+{
+  "name": "Aspirador Portátil Automotivo Sem Fio com Filtro HEPA",
+  "brand": "WAP / Baseus",
+  "pillar": "garagem",
+  "badge": "Praticidade Sem Fios",
+  "summary": "Compacto, leve e sem cabos presos ao acendedor 12V: ideal para aspirar bancos, tapetes, porta-copos e cantos do painel em poucos minutos na garagem.",
+  "priceRange": "Faixa: R$ 150 – R$ 260",
+  "rating": 4.6,
+  "image": "/images/garagem/aspirador-automotivo.webp",
+  "imageAlt": "Aspirador portátil automotivo sem fio cinza escuro com bocal transparente e filtro HEPA",
+  "highlights": [
+    "Filtro HEPA lavável retém poeira fina, migalhas e pelos de pets nos bancos",
+    "Acompanha bico fino para frestas entre os bancos e escova para painel",
+    "Recarga via USB-C ou base dedicada sem depender da bateria do carro"
+  ],
+  "specs": {
+    "Alimentação": "Bateria recarregável (USB-C)",
+    "Autonomia Média": "18 a 25 minutos por carga",
+    "Filtragem": "Filtro HEPA lavável",
+    "Acessórios": "Bico canto + bico escova"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=aspirador+portatil+automotivo+sem+fio+hepa&tag=guiacasasmart-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/aspirador-portatil-automotivo-sem-fio-hepa"
+    },
+    {
+      "store": "shopee",
+      "label": "Ver na Shopee",
+      "url": "https://shopee.com.br/search?keyword=aspirador+automotivo+sem+fio+hepa"
+    }
+  ]
+}

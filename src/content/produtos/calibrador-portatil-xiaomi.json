@@ -1,0 +1,40 @@
+{
+  "name": "Compressor Calibrador Portátil Digital USB-C (Xiaomi Air Compressor 2)",
+  "brand": "Xiaomi",
+  "pillar": "garagem",
+  "badge": "Melhor Escolha Geral",
+  "summary": "Calibra pneus de carro, moto, bicicleta e bolas com parada automática na pressão exata (PSI), bateria recarregável USB-C e lanterna LED embutida para emergências noturnas.",
+  "priceRange": "Faixa: R$ 260 – R$ 360",
+  "rating": 4.9,
+  "image": "/images/garagem/calibrador-portatil.webp",
+  "imageAlt": "Compressor calibrador portátil digital preto com mangueira e tela LED",
+  "highlights": [
+    "Desligamento automático ao atingir a pressão programada (até 150 PSI)",
+    "Cabe no porta-luvas e elimina depender de calibradores quebrados em postos",
+    "Recarga rápida via USB-C e lanterna LED com modo SOS"
+  ],
+  "specs": {
+    "Pressão Máxima": "150 PSI (10,3 bar)",
+    "Bateria": "2.000 mAh recarregável via USB-C",
+    "Modos Pré-definidos": "Carro, Moto, Bicicleta, Patinete e Bola",
+    "Peso": "Aprox. 490 g"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=calibrador+portatil+xiaomi+air+compressor+2&tag=guiacasasmart-20",
+      "note": "Alta procura e envio Prime"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/calibrador-portatil-xiaomi-air-compressor-2"
+    },
+    {
+      "store": "shopee",
+      "label": "Ver na Shopee",
+      "url": "https://shopee.com.br/search?keyword=calibrador+portatil+xiaomi+2"
+    }
+  ]
+}
