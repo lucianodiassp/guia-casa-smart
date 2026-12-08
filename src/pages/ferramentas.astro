@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import BtuCalculator from '../components/tools/BtuCalculator.astro';
+import SmartConsumptionCalculator from '../components/tools/SmartConsumptionCalculator.astro';
+import FAQSection from '../components/layout/FAQSection.astro';
+
+const breadcrumbs = [
+  { name: 'Início', href: '/' },
+  { name: 'Ferramentas Gratuitas', href: '/ferramentas' },
+];
+
+const faqs = [
+  {
+    question: 'Como calcular os BTUs certos para um quarto com sol da tarde?',
+    answer:
+      'Para ambientes com sol forte à tarde (ou no último andar sem laje térmica), multiplique a área em m² por 800 BTUs e some 800 BTUs por pessoa extra e 600 BTUs por eletrônico ligado (como TV ou computador). Depois, arredonde sempre para a capacidade comercial imediatamente superior (ex.: 9.000, 12.000 ou 18.000 BTUs).',
+  },
+  {
+    question: 'Ar-condicionado Inverter gasta mesmo menos energia?',
+    answer:
+      'Sim. Diferente do modelo convencional (On/Off), que desliga e religa o compressor com picos altos de corrente, o Inverter reduz a rotação suavemente ao atingir a temperatura desejada — economizando entre 30% e 45% de energia elétrica no uso diário.',
+  },
+  {
+    question: 'Dispositivos de casa inteligente ligados 24h aumentam muito a conta de luz?',
+    answer:
+      'Não. Um Echo Dot, tomadas smart e controles IR consomem entre 1,5W e 4W em standby — somando apenas poucos reais por mês, como você pode simular na nossa Calculadora de Consumo Smart acima.',
+  },
+];
+---
+
+<BaseLayout
+  title="Ferramentas Gratuitas para Casa Inteligente (Calculadora de BTUs e Consumo)"
+  description="Use nossas calculadoras gratuitas para dimensionar BTUs do ar-condicionado e simular o consumo mensal em kWh e reais dos seus dispositivos smart no Brasil."
+  canonicalPath="/ferramentas"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+>
+  <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14" data-pagefind-body>
+    <span class="hidden" data-pagefind-filter="pilar">Ferramentas</span>
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="max-w-3xl">
+      <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+        Calculadoras Práticas — 100% Gratuitas
+      </p>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        Ferramentas do Guia Casa Smart
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        Simule em segundos a capacidade ideal do seu ar-condicionado em BTUs e descubra quanto sua casa conectada consome na fatura de energia elétrica.
+      </p>
+    </header>
+
+    <div class="mt-8 space-y-10">
+      <BtuCalculator />
+      <SmartConsumptionCalculator />
+    </div>
+
+    <FAQSection faqs={faqs} title="Dúvidas frequentes sobre os cálculos" />
+  </article>
+</BaseLayout>

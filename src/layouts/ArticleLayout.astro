@@ -2,15 +2,17 @@
 import type { MarkdownHeading } from 'astro';
 import type { ArticleEntry } from '../lib/articles';
 import { getArticleHref } from '../lib/articles';
-import { formatDatePtBR } from '../lib/format';
+import { buildCanonicalUrl, formatDatePtBR } from '../lib/format';
 import { getPillar } from '../lib/pillars';
 import { calculateReadingTime } from '../lib/reading-time';
+import { SITE } from '../lib/site';
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
 import TableOfContents from '../components/layout/TableOfContents.astro';
 import AuthorBox from '../components/layout/AuthorBox.astro';
 import RelatedArticles from '../components/layout/RelatedArticles.astro';
 import FAQSection from '../components/layout/FAQSection.astro';
+import ShareButtons from '../components/layout/ShareButtons.astro';
 import AffiliateDisclosure from '../components/affiliate/AffiliateDisclosure.astro';
 
 export interface Props {
@@ -24,6 +26,8 @@ const { data } = article;
 const pillar = getPillar(data.pillar);
 const readingTime = calculateReadingTime(article.body, data.readingTimeOverride);
 const articleHref = getArticleHref(article);
+const canonicalArticleUrl = buildCanonicalUrl(articleHref);
+const fullCoverUrl = new URL(data.cover, SITE.url).toString();
 
 const breadcrumbs = [
   { name: 'Início', href: '/' },
@@ -154,6 +158,13 @@ const tocHeadings: MarkdownHeading[] =
 
         <!-- Seção de FAQs (sincronizada com Schema FAQPage) -->
         <FAQSection faqs={data.faqs} />
+
+        <!-- Botões de Compartilhamento (WhatsApp, Pinterest, X e Copiar Link) -->
+        <ShareButtons
+          title={data.title}
+          url={canonicalArticleUrl}
+          imageUrl={fullCoverUrl}
+        />
 
         <!-- Tags -->
         {data.tags.length > 0 && (

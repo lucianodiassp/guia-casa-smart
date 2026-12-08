@@ -1,0 +1,192 @@
+---
+export interface Props {
+  title?: string;
+}
+
+const {
+  title = 'Calculadora de BTUs para Ar-Condicionado',
+} = Astro.props;
+---
+
+<section
+  id="calculadora-btus"
+  aria-label={title}
+  data-btu-calculator
+  class="not-prose my-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900"
+>
+  <div class="border-b border-slate-200 pb-4 dark:border-slate-800">
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-900 dark:bg-amber-950 dark:text-amber-300">
+      Climatização &amp; Economia
+    </span>
+    <h2 class="mt-2 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+      {title}
+    </h2>
+    <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-400">
+      Calcule a potência ideal em BTUs para o seu quarto ou sala no Brasil e evite gastar energia à toa com aparelho subdimensionado.
+    </p>
+  </div>
+
+  <div class="mt-5 grid gap-4 sm:grid-cols-2">
+    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+      <label for="btu-area" class="block text-sm font-bold text-slate-900 dark:text-white">
+        Área do cômodo (m²)
+      </label>
+      <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+        Multiplique largura × comprimento (ex.: 3m × 4m = 12 m²)
+      </p>
+      <input
+        id="btu-area"
+        type="number"
+        min="4"
+        max="120"
+        step="1"
+        value="15"
+        data-btu-area
+        class="mt-2.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+      />
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+      <label for="btu-sun" class="block text-sm font-bold text-slate-900 dark:text-white">
+        Incidência de sol no ambiente
+      </label>
+      <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+        Sol da tarde (face oeste/norte) exige maior carga térmica
+      </p>
+      <select
+        id="btu-sun"
+        data-btu-sun
+        class="mt-2.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+      >
+        <option value="600">Sol da manhã ou sombra (600 BTU/m²)</option>
+        <option value="800">Sol forte à tarde / último andar (800 BTU/m²)</option>
+      </select>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+      <label for="btu-people" class="block text-sm font-bold text-slate-900 dark:text-white">
+        Pessoas no cômodo (além da 1ª)
+      </label>
+      <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+        A primeira pessoa já entra na conta base; informe pessoas extras
+      </p>
+      <input
+        id="btu-people"
+        type="number"
+        min="0"
+        max="30"
+        step="1"
+        value="1"
+        data-btu-people
+        class="mt-2.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+      />
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+      <label for="btu-electronics" class="block text-sm font-bold text-slate-900 dark:text-white">
+        Eletrônicos ligados (TV, PC, videogame)
+      </label>
+      <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+        Cada equipamento gera calor extra (+600 BTUs)
+      </p>
+      <input
+        id="btu-electronics"
+        type="number"
+        min="0"
+        max="20"
+        step="1"
+        value="2"
+        data-btu-electronics
+        class="mt-2.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+      />
+    </div>
+  </div>
+
+  <!-- Resultado dinâmico -->
+  <div class="mt-6 rounded-2xl bg-slate-900 p-5 text-white sm:p-6 dark:bg-slate-950 dark:ring-1 dark:ring-slate-800">
+    <div class="grid gap-4 sm:grid-cols-2 sm:items-center">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-300">
+          Capacidade comercial recomendada
+        </p>
+        <p class="mt-1 text-3xl font-extrabold text-amber-300 sm:text-4xl" data-btu-recommended>
+          12.000 BTUs
+        </p>
+        <p class="mt-1.5 text-xs text-slate-300" data-btu-exact>
+          Carga térmica estimada: 10.800 BTUs — prefira modelo Inverter para economizar até 40% de energia.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2.5 sm:items-end">
+        <a
+          href="https://www.amazon.com.br/s?k=ar+condicionado+inverter+12000+btus&tag=guiacasasma07-20"
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          data-btu-cta
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-sm transition-colors hover:bg-amber-400"
+        >
+          <span data-btu-cta-label>Ver Ar Inverter 12.000 BTUs na Amazon</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="/artigos/guia-automacao-alexa-casa-inteligente"
+          class="text-xs font-semibold text-teal-300 underline underline-offset-2 hover:text-teal-200"
+        >
+          Dica: controle qualquer ar-condicionado pela Alexa com Controle IR →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-btu-calculator]').forEach(function (root) {
+      if (root.dataset.initialized) return;
+      root.dataset.initialized = 'true';
+
+      var areaEl = root.querySelector('[data-btu-area]');
+      var sunEl = root.querySelector('[data-btu-sun]');
+      var peopleEl = root.querySelector('[data-btu-people]');
+      var elecEl = root.querySelector('[data-btu-electronics]');
+      var outRec = root.querySelector('[data-btu-recommended]');
+      var outExact = root.querySelector('[data-btu-exact]');
+      var ctaEl = root.querySelector('[data-btu-cta]');
+      var ctaLabel = root.querySelector('[data-btu-cta-label]');
+
+      var tiers = [9000, 12000, 18000, 24000, 30000, 36000];
+      var fmt = new Intl.NumberFormat('pt-BR');
+
+      function update() {
+        var area = Math.max(4, parseFloat(areaEl.value) || 12);
+        var factor = parseInt(sunEl.value, 10) || 600;
+        var extraPeople = Math.max(0, parseInt(peopleEl.value, 10) || 0);
+        var electronics = Math.max(0, parseInt(elecEl.value, 10) || 0);
+
+        var needed = Math.round(area * factor + extraPeople * factor + electronics * 600);
+        var chosen = tiers.find(function (t) { return t >= needed; }) || 36000;
+
+        if (outRec) outRec.textContent = fmt.format(chosen) + ' BTUs';
+        if (outExact) {
+          outExact.textContent =
+            'Carga térmica calculada: ' +
+            fmt.format(needed) +
+            ' BTUs — escolha tecnologia Inverter (selo Procel A) para economizar até 40% na conta de luz.';
+        }
+        if (ctaEl) {
+          ctaEl.href =
+            'https://www.amazon.com.br/s?k=ar+condicionado+inverter+' +
+            chosen +
+            '+btus&tag=guiacasasma07-20';
+        }
+        if (ctaLabel) {
+          ctaLabel.textContent = 'Ver Ar Inverter ' + fmt.format(chosen) + ' BTUs na Amazon';
+        }
+      }
+
+      root.addEventListener('input', update);
+      root.addEventListener('change', update);
+      update();
+    });
+  })();
+</script>

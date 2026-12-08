@@ -56,6 +56,18 @@ const currentPath = Astro.url.pathname;
           </a>
         );
       })}
+      <a
+        href="/ferramentas"
+        class:list={[
+          'rounded-xl px-3 py-2 text-sm font-semibold transition-colors',
+          currentPath === '/ferramentas'
+            ? 'bg-teal-50 text-teal-800 dark:bg-teal-950/80 dark:text-teal-300'
+            : 'text-slate-700 hover:bg-slate-100 hover:text-teal-700 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-teal-300',
+        ]}
+        aria-current={currentPath === '/ferramentas' ? 'page' : undefined}
+      >
+        Ferramentas
+      </a>
     </nav>
 
     <!-- Ações à direita -->
@@ -129,6 +141,12 @@ const currentPath = Astro.url.pathname;
       <div class="my-3 border-t border-slate-200 dark:border-slate-800" />
 
       <div class="grid grid-cols-2 gap-2 px-1">
+        <a
+          href="/ferramentas"
+          class="col-span-2 rounded-lg bg-teal-50 px-3 py-2 text-sm font-bold text-teal-800 hover:bg-teal-100 dark:bg-teal-950/70 dark:text-teal-300"
+        >
+          Calculadoras &amp; Ferramentas
+        </a>
         <a
           href="/sobre"
           class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"

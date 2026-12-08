@@ -195,13 +195,21 @@ const countByPillar = PILLAR_LIST.reduce<Record<string, number>>((acc, pillar) =
 
   <!-- Micro-ferramenta Interativa -->
   <section aria-labelledby="ferramenta-heading" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-    <div class="mb-4">
-      <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-        Ferramenta Gratuita
-      </p>
-      <h2 id="ferramenta-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-        Quanto custa manter uma casa inteligente ligada?
-      </h2>
+    <div class="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+          Ferramentas Gratuitas
+        </p>
+        <h2 id="ferramenta-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          Quanto custa manter uma casa inteligente ligada?
+        </h2>
+      </div>
+      <a
+        href="/ferramentas"
+        class="text-sm font-semibold text-teal-700 hover:text-teal-900 dark:text-teal-400 dark:hover:text-teal-300"
+      >
+        Abrir Calculadora de BTUs e mais ferramentas →
+      </a>
     </div>
     <SmartConsumptionCalculator />
   </section>
