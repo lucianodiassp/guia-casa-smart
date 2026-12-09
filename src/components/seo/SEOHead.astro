@@ -63,12 +63,24 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION;
 
 // Schema JSON-LD: WebSite / Organization
+const sameAsLinks = Object.values(SITE.social).filter(Boolean);
+
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: SITE.name,
   url: SITE.url,
   inLanguage: 'pt-BR',
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE.url}/favicon.svg`,
+    },
+    sameAs: sameAsLinks,
+  },
   potentialAction: {
     '@type': 'SearchAction',
     target: `${SITE.url}/busca/?q={search_term_string}`,
@@ -107,6 +119,7 @@ const articleSchema =
             '@type': 'ImageObject',
             url: `${SITE.url}/favicon.svg`,
           },
+          sameAs: sameAsLinks,
         },
       }
     : null;

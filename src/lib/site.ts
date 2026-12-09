@@ -16,9 +16,7 @@ export const SITE = {
     bio: 'Pesquisamos especificações técnicas, avaliamos cenários reais de uso doméstico no Brasil e comparamos opções de custo-benefício para ajudar você a escolher sem erro.',
   },
   social: {
-    instagram: 'https://instagram.com/guiacasasmart',
-    youtube: 'https://youtube.com/@guiacasasmart',
-    pinterest: 'https://pinterest.com/guiacasasmart',
+    youtube: 'https://www.youtube.com/@GuiaCasaSmart-br',
   },
 } as const;
 
