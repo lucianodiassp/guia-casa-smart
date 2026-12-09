@@ -32,7 +32,7 @@ const currentYear = new Date().getFullYear();
         <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-400">
           <strong class="font-semibold text-slate-800 dark:text-slate-200">Transparência:</strong>
           O {SITE.name} participa de programas de afiliados (como Amazon, Mercado Livre, Shopee e Magalu). Ao comprar pelos nossos links, podemos receber uma pequena comissão sem custo extra para você.{' '}
-          <a href="/aviso-afiliados" class="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-900 dark:text-teal-400">
+          <a href="/aviso-afiliados/" class="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-900 dark:text-teal-400">
             Saiba mais
           </a>.
         </div>
@@ -47,7 +47,7 @@ const currentYear = new Date().getFullYear();
           {PILLAR_LIST.map((pillar) => (
             <li>
               <a
-                href={`/categoria/${pillar.slug}`}
+                href={`/categoria/${pillar.slug}/`}
                 class="text-sm text-slate-600 transition-colors hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400"
               >
                 {pillar.name}
@@ -75,7 +75,7 @@ const currentYear = new Date().getFullYear();
           ))}
           <li>
             <a
-              href="/ferramentas"
+              href="/ferramentas/"
               class="text-sm text-slate-600 transition-colors hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400"
             >
               Calculadoras &amp; Ferramentas
@@ -83,7 +83,7 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a
-              href="/busca"
+              href="/busca/"
               class="text-sm text-slate-600 transition-colors hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400"
             >
               Buscar no Portal

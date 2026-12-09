@@ -23,8 +23,8 @@ export const SITE = {
 } as const;
 
 export const INSTITUTIONAL_LINKS = [
-  { label: 'Sobre nós', href: '/sobre' },
-  { label: 'Contato', href: '/contato' },
-  { label: 'Aviso de Afiliados', href: '/aviso-afiliados' },
-  { label: 'Política de Privacidade', href: '/politica-privacidade' },
+  { label: 'Sobre nós', href: '/sobre/' },
+  { label: 'Contato', href: '/contato/' },
+  { label: 'Aviso de Afiliados', href: '/aviso-afiliados/' },
+  { label: 'Política de Privacidade', href: '/politica-privacidade/' },
 ] as const;

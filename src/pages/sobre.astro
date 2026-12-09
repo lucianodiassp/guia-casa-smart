@@ -6,14 +6,14 @@ import { SITE } from '../lib/site';
 
 const breadcrumbs = [
   { name: 'Início', href: '/' },
-  { name: 'Sobre nós', href: '/sobre' },
+  { name: 'Sobre nós', href: '/sobre/' },
 ];
 ---
 
 <BaseLayout
   title="Sobre o Guia Casa Smart"
   description="Conheça a missão, a metodologia de avaliação e os pilares editoriais do Guia Casa Smart (guiacasasmart.com)."
-  canonicalPath="/sobre"
+  canonicalPath="/sobre/"
   breadcrumbs={breadcrumbs}
   pagefindIgnore={true}
 >
@@ -46,7 +46,7 @@ const breadcrumbs = [
         {PILLAR_LIST.map((pillar) => (
           <li>
             <strong>
-              <a href={`/categoria/${pillar.slug}`}>{pillar.name}:</a>
+              <a href={`/categoria/${pillar.slug}/`}>{pillar.name}:</a>
             </strong>{' '}
             {pillar.description}
           </li>
@@ -71,12 +71,12 @@ const breadcrumbs = [
 
       <h2>Independência e sustentabilidade</h2>
       <p>
-        O conteúdo do {SITE.name} é 100% gratuito para os leitores. Financiamos nossa operação por meio de links de afiliados em lojas confiáveis como Amazon, Mercado Livre, Shopee e Magalu. Nenhuma marca pode pagar para garantir destaque positivo ou alterar nossos prós e contras. Leia todos os detalhes no nosso <a href="/aviso-afiliados">Aviso de Afiliados</a>.
+        O conteúdo do {SITE.name} é 100% gratuito para os leitores. Financiamos nossa operação por meio de links de afiliados em lojas confiáveis como Amazon, Mercado Livre, Shopee e Magalu. Nenhuma marca pode pagar para garantir destaque positivo ou alterar nossos prós e contras. Leia todos os detalhes no nosso <a href="/aviso-afiliados/">Aviso de Afiliados</a>.
       </p>
 
       <h2>Fale com nossa equipe</h2>
       <p>
-        Tem sugestão de pauta, dúvida técnica ou encontrou alguma informação que precisa ser atualizada? Acesse nossa <a href="/contato">página de contato</a> ou envie um e-mail para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        Tem sugestão de pauta, dúvida técnica ou encontrou alguma informação que precisa ser atualizada? Acesse nossa <a href="/contato/">página de contato</a> ou envie um e-mail para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
       </p>
     </div>
   </article>

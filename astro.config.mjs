@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://guiacasasmart.com',
-  trailingSlash: 'never',
+  trailingSlash: 'always',
   output: 'static',
   integrations: [
     mdx(),

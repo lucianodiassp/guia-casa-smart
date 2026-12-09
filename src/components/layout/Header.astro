@@ -39,8 +39,8 @@ const currentPath = Astro.url.pathname;
     <!-- Navegação Desktop (5 Pilares) -->
     <nav aria-label="Pilares principais" class="hidden items-center gap-1 lg:flex">
       {PILLAR_LIST.map((pillar) => {
-        const href = `/categoria/${pillar.slug}`;
-        const isActive = currentPath === href || currentPath.startsWith(`${href}/`);
+        const href = `/categoria/${pillar.slug}/`;
+        const isActive = currentPath === href || currentPath.startsWith(href);
         return (
           <a
             href={href}
@@ -57,14 +57,14 @@ const currentPath = Astro.url.pathname;
         );
       })}
       <a
-        href="/ferramentas"
+        href="/ferramentas/"
         class:list={[
           'rounded-xl px-3 py-2 text-sm font-semibold transition-colors',
-          currentPath === '/ferramentas'
+          currentPath === '/ferramentas/' || currentPath === '/ferramentas'
             ? 'bg-teal-50 text-teal-800 dark:bg-teal-950/80 dark:text-teal-300'
             : 'text-slate-700 hover:bg-slate-100 hover:text-teal-700 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-teal-300',
         ]}
-        aria-current={currentPath === '/ferramentas' ? 'page' : undefined}
+        aria-current={currentPath === '/ferramentas/' ? 'page' : undefined}
       >
         Ferramentas
       </a>
@@ -73,7 +73,7 @@ const currentPath = Astro.url.pathname;
     <!-- Ações à direita -->
     <div class="flex items-center gap-1.5 sm:gap-2">
       <a
-        href="/busca"
+        href="/busca/"
         class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-teal-300 hover:bg-teal-50/50 hover:text-teal-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-700 dark:hover:text-teal-300"
         aria-label="Buscar guias e reviews"
       >
@@ -118,7 +118,7 @@ const currentPath = Astro.url.pathname;
         Pilares do Portal
       </p>
       {PILLAR_LIST.map((pillar) => {
-        const href = `/categoria/${pillar.slug}`;
+        const href = `/categoria/${pillar.slug}/`;
         const isActive = currentPath === href;
         return (
           <a
@@ -142,31 +142,31 @@ const currentPath = Astro.url.pathname;
 
       <div class="grid grid-cols-2 gap-2 px-1">
         <a
-          href="/ferramentas"
+          href="/ferramentas/"
           class="col-span-2 rounded-lg bg-teal-50 px-3 py-2 text-sm font-bold text-teal-800 hover:bg-teal-100 dark:bg-teal-950/70 dark:text-teal-300"
         >
           Calculadoras &amp; Ferramentas
         </a>
         <a
-          href="/sobre"
+          href="/sobre/"
           class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           Sobre nós
         </a>
         <a
-          href="/contato"
+          href="/contato/"
           class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           Contato
         </a>
         <a
-          href="/aviso-afiliados"
+          href="/aviso-afiliados/"
           class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           Aviso de Afiliados
         </a>
         <a
-          href="/politica-privacidade"
+          href="/politica-privacidade/"
           class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           Privacidade

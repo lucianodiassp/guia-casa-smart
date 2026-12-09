@@ -10,14 +10,14 @@ const contactEndpoint =
 
 const breadcrumbs = [
   { name: 'Início', href: '/' },
-  { name: 'Contato', href: '/contato' },
+  { name: 'Contato', href: '/contato/' },
 ];
 ---
 
 <BaseLayout
   title="Contato"
   description="Entre em contato com a equipe do Guia Casa Smart para sugestões de guias, correções técnicas, parcerias editoriais ou dúvidas."
-  canonicalPath="/contato"
+  canonicalPath="/contato/"
   breadcrumbs={breadcrumbs}
   pagefindIgnore={true}
 >
@@ -142,7 +142,7 @@ const breadcrumbs = [
 
             <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
               Ao enviar esta mensagem, você concorda com o tratamento dos seus dados apenas para responder ao seu contato, conforme nossa{' '}
-              <a href="/politica-privacidade" class="font-semibold text-teal-700 underline dark:text-teal-400">
+              <a href="/politica-privacidade/" class="font-semibold text-teal-700 underline dark:text-teal-400">
                 Política de Privacidade (LGPD)
               </a>.
             </p>

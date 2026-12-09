@@ -77,15 +77,23 @@ export function formatShortDatePtBR(date: Date): string {
 }
 
 export function buildCanonicalUrl(pathname: string): string {
-  const normalized = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  if (pathname === '/' || pathname === '') {
+    return `${SITE.url}/`;
+  }
+  const hasFileExtension = /\.[a-z0-9]+$/i.test(pathname);
+  const normalized = hasFileExtension
+    ? pathname
+    : pathname.endsWith('/')
+      ? pathname
+      : `${pathname}/`;
   return new URL(normalized, SITE.url).toString();
 }
 
 export function getArticleUrl(slug: string): string {
   const cleanSlug = slug.replace(/^\/+|\/+$/g, '').split('/').pop() ?? slug;
-  return `/artigos/${cleanSlug}`;
+  return `/artigos/${cleanSlug}/`;
 }
 
 export function getCategoryUrl(pillar: string): string {
-  return `/categoria/${pillar}`;
+  return `/categoria/${pillar}/`;
 }

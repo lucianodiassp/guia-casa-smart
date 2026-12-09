@@ -29,7 +29,7 @@ import { PILLAR_LIST } from '../lib/pillars';
         Ir para a página inicial
       </a>
       <a
-        href="/busca"
+        href="/busca/"
         class="rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:text-slate-200"
       >
         Buscar no portal
@@ -39,7 +39,7 @@ import { PILLAR_LIST } from '../lib/pillars';
     <div class="mt-10 flex flex-wrap justify-center gap-2">
       {PILLAR_LIST.map((pillar) => (
         <a
-          href={`/categoria/${pillar.slug}`}
+          href={`/categoria/${pillar.slug}/`}
           class:list={[
             'rounded-full border px-3 py-1 text-xs font-bold',
             pillar.badgeClass,

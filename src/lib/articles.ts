@@ -12,10 +12,10 @@ export function getArticleSlug(entry: ArticleEntry): string {
 }
 
 /**
- * Retorna a URL canônica relativa no formato /artigos/[slug].
+ * Retorna a URL canônica relativa no formato /artigos/[slug]/.
  */
 export function getArticleHref(entry: ArticleEntry): string {
-  return `/artigos/${getArticleSlug(entry)}`;
+  return `/artigos/${getArticleSlug(entry)}/`;
 }
 
 /**

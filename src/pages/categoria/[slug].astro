@@ -24,14 +24,14 @@ const otherPillars = PILLAR_LIST.filter((p) => p.slug !== pillar.slug);
 
 const breadcrumbs = [
   { name: 'Início', href: '/' },
-  { name: pillar.name, href: `/categoria/${pillar.slug}` },
+  { name: pillar.name, href: `/categoria/${pillar.slug}/` },
 ];
 ---
 
 <BaseLayout
   title={pillar.seoTitle}
   description={pillar.seoDescription}
-  canonicalPath={`/categoria/${pillar.slug}`}
+  canonicalPath={`/categoria/${pillar.slug}/`}
   breadcrumbs={breadcrumbs}
   pagefindIgnore={true}
 >
@@ -84,7 +84,7 @@ const breadcrumbs = [
             Voltar para a Home
           </a>
           <a
-            href="/busca"
+            href="/busca/"
             class="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:text-slate-200"
           >
             Buscar no portal
@@ -101,7 +101,7 @@ const breadcrumbs = [
       <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {otherPillars.map((other) => (
           <a
-            href={`/categoria/${other.slug}`}
+            href={`/categoria/${other.slug}/`}
             class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 transition-colors hover:border-teal-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-600"
           >
             <span class:list={['flex h-9 w-9 shrink-0 items-center justify-center rounded-lg', other.iconBgClass]}>

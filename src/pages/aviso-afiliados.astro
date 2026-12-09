@@ -5,14 +5,14 @@ import { SITE } from '../lib/site';
 
 const breadcrumbs = [
   { name: 'Início', href: '/' },
-  { name: 'Aviso de Afiliados', href: '/aviso-afiliados' },
+  { name: 'Aviso de Afiliados', href: '/aviso-afiliados/' },
 ];
 ---
 
 <BaseLayout
   title="Aviso de Afiliados e Transparência"
   description="Entenda como funcionam os links de afiliados no Guia Casa Smart e nosso compromisso com recomendações independentes."
-  canonicalPath="/aviso-afiliados"
+  canonicalPath="/aviso-afiliados/"
   breadcrumbs={breadcrumbs}
   pagefindIgnore={true}
 >
@@ -70,7 +70,7 @@ const breadcrumbs = [
 
       <h2>Dúvidas?</h2>
       <p>
-        Se tiver qualquer pergunta sobre nossa política de transparência, entre em contato pelo e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ou pela nossa <a href="/contato">página de contato</a>.
+        Se tiver qualquer pergunta sobre nossa política de transparência, entre em contato pelo e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ou pela nossa <a href="/contato/">página de contato</a>.
       </p>
     </div>
   </article>
