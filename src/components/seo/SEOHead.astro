@@ -67,7 +67,9 @@ const sameAsLinks = Object.values(SITE.social).filter(Boolean);
 const publisherLogoUrl = new URL(SITE.defaultOgImage, SITE.url).toString();
 const isHomePage = canonicalPath === '/' && !noindex;
 const isEditorialTeam =
-  authorName === SITE.defaultAuthor.name || authorName.toLowerCase().startsWith('equipe');
+  authorName.toLowerCase().startsWith('equipe') ||
+  authorName.toLowerCase().startsWith('redação') ||
+  authorName.toLowerCase().startsWith('redacao');
 
 const websiteSchema = isHomePage
   ? {
@@ -112,11 +114,18 @@ const articleSchema =
         keywords: tags.length > 0 ? tags.join(', ') : undefined,
         datePublished: publishedTime?.toISOString(),
         dateModified: (modifiedTime ?? publishedTime)?.toISOString(),
-        author: {
-          '@type': isEditorialTeam ? 'Organization' : 'Person',
-          name: authorName,
-          url: `${SITE.url}/sobre/`,
-        },
+        author: isEditorialTeam
+          ? {
+              '@type': 'Organization',
+              name: authorName,
+              url: `${SITE.url}/sobre/`,
+            }
+          : {
+              '@type': 'Person',
+              name: authorName,
+              jobTitle: SITE.editor.role,
+              url: `${SITE.url}/sobre/#editor`,
+            },
         publisher: {
           '@type': 'Organization',
           name: SITE.name,

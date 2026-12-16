@@ -8,37 +8,125 @@ const breadcrumbs = [
   { name: 'Início', href: '/' },
   { name: 'Sobre nós', href: '/sobre/' },
 ];
+
+const aboutPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `Sobre o ${SITE.name}`,
+  url: `${SITE.url}/sobre/`,
+  inLanguage: 'pt-BR',
+  mainEntity: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    email: SITE.email,
+    sameAs: Object.values(SITE.social).filter(Boolean),
+    founder: {
+      '@type': 'Person',
+      name: SITE.editor.name,
+      jobTitle: SITE.editor.role,
+      description: SITE.editor.bio,
+      knowsAbout: SITE.editor.knowsAbout,
+      url: `${SITE.url}/sobre/#editor`,
+      worksFor: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+      },
+    },
+  },
+};
 ---
 
 <BaseLayout
-  title="Sobre o Guia Casa Smart"
-  description="Conheça a missão, a metodologia de avaliação e os pilares editoriais do Guia Casa Smart (guiacasasmart.com)."
+  title="Sobre o Guia Casa Smart e Política Editorial"
+  description="Conheça Luciano Dias (Ciência da Computação, Engenharia de Software e mestrando em Computação Aplicada), fundador do Guia Casa Smart, e nossa metodologia editorial."
   canonicalPath="/sobre/"
   breadcrumbs={breadcrumbs}
   pagefindIgnore={true}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(aboutPageSchema)} />
+  </Fragment>
+
   <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
     <Breadcrumbs items={breadcrumbs} />
 
     <header class="border-b border-slate-200 pb-8 dark:border-slate-800">
       <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
-        Institucional
+        Institucional &amp; Política Editorial
       </p>
       <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
         Sobre o {SITE.name}
       </h1>
       <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-        Ajudamos pessoas reais a escolherem soluções inteligentes, duráveis e com bom custo-benefício para transformar a rotina da casa no Brasil — sem jargões técnicos desnecessários.
+        Produzimos tutoriais práticos, checklists de manutenção e comparativos técnicos independentes para a realidade das casas brasileiras — unindo rigor analítico de engenharia, vivência com pets e cultura faça você mesmo (DIY).
       </p>
     </header>
+
+    <!-- Card do Fundador & Editor Responsável (E-E-A-T) -->
+    <section
+      id="editor"
+      aria-label="Fundador e Editor Responsável"
+      class="mt-8 rounded-2xl border border-teal-200/80 bg-teal-50/50 p-6 shadow-xs sm:p-7 dark:border-teal-900/70 dark:bg-teal-950/30"
+    >
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+        <div
+          class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-teal-700 text-xl font-extrabold text-white shadow-xs dark:bg-teal-600"
+          aria-hidden="true"
+        >
+          LD
+        </div>
+        <div class="flex-1">
+          <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+            Quem faz o Guia Casa Smart
+          </p>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            {SITE.editor.name}
+          </h2>
+          <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">
+            {SITE.editor.role} • {SITE.editor.location}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+            {SITE.editor.bio}
+          </p>
+
+          <!-- Formação & Vivência Prática -->
+          <div class="mt-4 flex flex-wrap gap-2" aria-label="Formação e áreas de vivência">
+            {SITE.editor.credentials.map((item) => (
+              <span class="inline-flex items-center rounded-full border border-teal-200 bg-white/90 px-3 py-1 text-xs font-semibold text-teal-900 dark:border-teal-800/80 dark:bg-slate-900/80 dark:text-teal-200">
+                {item}
+              </span>
+            ))}
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold">
+            <a
+              href={`mailto:${SITE.email}`}
+              class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-teal-400 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-500 dark:hover:text-teal-300"
+            >
+              {SITE.email}
+            </a>
+            <a
+              href={SITE.social.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-rose-400 hover:text-rose-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-rose-500 dark:hover:text-rose-400"
+            >
+              Canal oficial no YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div class="prose-article mt-8">
       <h2>Nossa missão</h2>
       <p>
-        Escolher um dispositivo de automação, um bebedouro para seu gato, uma ferramenta para pequenos consertos ou um acessório para o carro não deveria exigir horas lendo fichas técnicas confusas ou avaliações duvidosas.
+        Resolver um problema doméstico — seja configurar uma rede Wi-Fi 2,4 GHz para automação, entender se uma tomada suporta 10A ou 20A, trocar o reparo de uma torneira pingando, cuidar melhor da hidratação dos pets ou escolher um purificador de água durável — não deveria exigir horas filtrando fichas técnicas incompletas ou avaliações artificiais.
       </p>
       <p>
-        O <strong>Guia Casa Smart</strong> nasceu para ser um portal prático, direto e confiável. Reunimos tutoriais passo a passo, comparativos claros e recomendações pensadas especificamente para a realidade brasileira: tensão 110V/220V ou bivolt, tomadas padrão NBR 14136, homologação Anatel, assistência local e preço justo.
+        O <strong>{SITE.name}</strong> nasceu justamente da união entre a formação técnica em tecnologia/computação e a vivência prática do <strong>faça você mesmo</strong> no dia a dia. Todo conteúdo é pensado especificamente para a <strong>realidade brasileira</strong>: redes elétricas 127V e 220V, tomadas padrão ABNT NBR 14136, homologação Anatel, selo de eficiência do Inmetro, clima quente, disponibilidade real de peças de reposição e custo total de manutenção.
       </p>
 
       <h2>Nossos 5 pilares editoriais</h2>
@@ -53,30 +141,60 @@ const breadcrumbs = [
         ))}
       </ul>
 
-      <h2>Como elaboramos nossos guias e reviews</h2>
+      <h2 id="metodologia">Metodologia de pesquisa, avaliação e checagem técnica</h2>
+      <p>
+        Todo guia publicado no portal passa por um processo editorial padronizado antes de ir ao ar:
+      </p>
       <ol>
         <li>
-          <strong>Pesquisa de especificações reais:</strong> conferimos manuais oficiais, certificação Anatel, protocolos de conexão (Wi-Fi 2,4 GHz, Zigbee, Matter) e limites de potência elétrica.
+          <strong>Consulta a fontes primárias e normas técnicas:</strong> conferimos manuais oficiais de fabricantes, especificações elétricas/hidráulicas, normas brasileiras aplicáveis (como ABNT NBR 14136 e NBR 5410), certificações do Inmetro e homologação Anatel.
         </li>
         <li>
-          <strong>Avaliação de cenário doméstico:</strong> priorizamos soluções fáceis de instalar e manter no dia a dia — inclusive para quem nunca automatizou um cômodo antes.
+          <strong>Foco em cenários reais de casas e apartamentos no Brasil:</strong> avaliamos compatibilidade prática — como ausência de fio neutro em caixinhas 4x2, espessura padrão de portas de madeira (25 a 50 mm), pressão de água residencial e temperatura ambiente no verão.
         </li>
         <li>
-          <strong>Análise de custo total:</strong> consideramos não apenas o valor de compra, mas também consumo elétrico, filtros de reposição e vida útil esperada.
+          <strong>Análise de custo total e manutenção:</strong> olhamos além do preço de compra, considerando consumo elétrico mensal (que o leitor também pode simular na nossa <a href="/ferramentas/">Calculadora de Consumo Elétrico</a>), custo de refis, facilidade de achar peças e vida útil esperada.
         </li>
         <li>
-          <strong>Atualização contínua:</strong> revisamos nossos artigos periodicamente para substituir modelos fora de linha e refletir novidades relevantes do mercado brasileiro.
+          <strong>Prós, contras e limitações explícitas:</strong> em comparativos, apontamos claramente quando um equipamento <em>não</em> faz sentido para determinado perfil ou quando uma solução mais simples resolve melhor.
+        </li>
+        <li>
+          <strong>Separação clara entre conteúdo educativo e comparativos:</strong> publicamos tanto tutoriais 100% informativos (sem links de afiliados) quanto guias comparativos de compra, sempre sinalizados com transparência.
         </li>
       </ol>
 
-      <h2>Independência e sustentabilidade</h2>
+      <h2 id="correcoes">Política de atualizações e correções</h2>
       <p>
-        O conteúdo do {SITE.name} é 100% gratuito para os leitores. Financiamos nossa operação por meio de links de afiliados em lojas confiáveis como Amazon, Mercado Livre, Shopee e Magalu. Nenhuma marca pode pagar para garantir destaque positivo ou alterar nossos prós e contras. Leia todos os detalhes no nosso <a href="/aviso-afiliados/">Aviso de Afiliados</a>.
+        Tecnologia doméstica, linhas de produtos e faixas de preço mudam ao longo do ano. Por isso:
       </p>
+      <ul>
+        <li>
+          Exibimos em todos os artigos a <strong>data de publicação</strong> e, quando revisados, a <strong>data da última atualização</strong>.
+        </li>
+        <li>
+          Substituímos modelos descontinuados, corrigimos links quebrados e aprofundamos seções sempre que surgem dúvidas recorrentes dos leitores.
+        </li>
+        <li>
+          <strong>Encontrou algum erro técnico ou informação desatualizada?</strong> Envie uma mensagem pela nossa <a href="/contato/">página de contato</a> ou para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Verificamos cada apontamento e aplicamos correções editoriais com agilidade.
+        </li>
+      </ul>
 
-      <h2>Fale com nossa equipe</h2>
+      <h2>Independência editorial e como o site é financiado</h2>
       <p>
-        Tem sugestão de pauta, dúvida técnica ou encontrou alguma informação que precisa ser atualizada? Acesse nossa <a href="/contato/">página de contato</a> ou envie um e-mail para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        Todo o conteúdo e as ferramentas do <strong>{SITE.name}</strong> são 100% gratuitos. Sustentamos os custos de hospedagem, pesquisa e produção por meio de publicidade exibida no site (como Google AdSense) e links de afiliados em varejistas confiáveis como Amazon, Mercado Livre, Shopee e Magalu.
+      </p>
+      <p>
+        <strong>Nenhuma marca ou loja pode pagar para alterar nossas análises, esconder defeitos ou comprar posições de destaque.</strong> Para entender todos os detalhes, consulte nossos documentos institucionais:
+      </p>
+      <ul>
+        <li><a href="/aviso-afiliados/">Aviso de Afiliados e Transparência Comercial</a></li>
+        <li><a href="/politica-privacidade/">Política de Privacidade (LGPD)</a></li>
+        <li><a href="/termos-de-uso/">Termos de Uso e Responsabilidade Técnica</a></li>
+      </ul>
+
+      <h2>Fale com o editor</h2>
+      <p>
+        Tem sugestão de pauta, dúvida prática sobre um guia ou proposta de parceria editorial? Acesse nossa <a href="/contato/">página de contato</a> ou escreva diretamente para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
       </p>
     </div>
   </article>

@@ -10,10 +10,33 @@ export const SITE = {
   defaultDescription:
     'Guias práticos, comparativos sinceros e soluções testadas para automação residencial, cuidados com pets, garagem, pequenos consertos e utilidades domésticas.',
   defaultOgImage: '/images/og-default.webp',
+  editor: {
+    name: 'Luciano Dias',
+    role: 'Fundador & Editor Responsável',
+    shortCredentials:
+      'Profissional de Análise e Desenvolvimento de Sistemas, formado em Ciência da Computação, pós-graduado em Engenharia de Software e mestrando em Computação Aplicada. Apaixonado por pets e entusiasta do faça você mesmo (DIY).',
+    bio: 'Atua com Análise e Desenvolvimento de Sistemas, é formado em Ciência da Computação, pós-graduado em Engenharia de Software e mestrando em Computação Aplicada. Fora do código, é apaixonado por pets e aficionado pelo estilo faça você mesmo (DIY) — unindo rigor técnico em tecnologia e automação com a prática real de manutenção, organização e bem-estar no lar brasileiro.',
+    credentials: [
+      'Análise e Desenvolvimento de Sistemas',
+      'Bacharel em Ciência da Computação',
+      'Pós-graduado em Engenharia de Software',
+      'Mestrando em Computação Aplicada',
+      'Apaixonado por Pets',
+      'Entusiasta DIY (Faça Você Mesmo)',
+    ],
+    knowsAbout: [
+      'Automação Residencial e IoT',
+      'Engenharia de Software e Computação Aplicada',
+      'Redes Wi-Fi Residenciais',
+      'Manutenção Doméstica e Faça Você Mesmo (DIY)',
+      'Cuidados e Bem-estar Pet',
+    ],
+    location: 'Brasil',
+  },
   defaultAuthor: {
-    name: 'Equipe Guia Casa Smart',
-    role: 'Redação Técnica & Testes Práticos',
-    bio: 'Pesquisamos especificações técnicas, avaliamos cenários reais de uso doméstico no Brasil e comparamos opções de custo-benefício para ajudar você a escolher sem erro.',
+    name: 'Luciano Dias',
+    role: 'Fundador & Editor Responsável — Guia Casa Smart',
+    bio: 'Profissional de Análise e Desenvolvimento de Sistemas, formado em Ciência da Computação, pós-graduado em Engenharia de Software e mestrando em Computação Aplicada. Apaixonado por pets e entusiasta do faça você mesmo, pesquisa normas e testa soluções práticas para a casa brasileira.',
   },
   social: {
     youtube: 'https://www.youtube.com/@GuiaCasaSmart-br',
