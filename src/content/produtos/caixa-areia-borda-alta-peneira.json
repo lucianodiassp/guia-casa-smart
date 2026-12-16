@@ -1,0 +1,29 @@
+{
+  "name": "Caixa de Areia Borda Alta com Sistema de Peneira (Tipo Furba)",
+  "brand": "Furba / Similar",
+  "pillar": "pet",
+  "badge": "Mais Rápida de Limpar",
+  "summary": "Conjunto de duas bandejas sólidas + uma bandeja peneira com borda alta antivazamento. Ideal para quem usa areias finas biodegradáveis ou argila de torrão firme.",
+  "priceRange": "Faixa: R$ 95 – R$ 180",
+  "rating": 4.7,
+  "image": "/images/pet/caixa-areia-peneira-furba.webp",
+  "imageAlt": "Caixa de areia aberta para gatos com borda alta e bandeja peneira removível cinza e branca",
+  "highlights": [
+    "Ventilação total agrada gatos sensíveis a odores ou espaços apertados",
+    "Borda superior elevada segura a areia mesmo com gatos cavadores",
+    "Sistema de peneira acelera a limpeza diária para menos de 1 minuto"
+  ],
+  "specs": {},
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=caixa+areia+gatos+furba+peneira&tag=guiacasasma07-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/caixa-areia-furba-peneira"
+    }
+  ]
+}

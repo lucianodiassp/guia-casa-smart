@@ -1,0 +1,34 @@
+{
+  "name": "Aspirador de Pó Vertical 2 em 1 com Filtro HEPA (WAP Silent Speed / Mondial Turbo Cycle)",
+  "brand": "WAP / Mondial",
+  "pillar": "pet",
+  "badge": "Melhor Sucção Custo-Benefício",
+  "summary": "Vira aspirador de mão em segundos para limpar sofás e estofados, traz filtro HEPA lavável (sem saco de papel descartável) e cabo elétrico longo de 5 metros.",
+  "priceRange": "Faixa: R$ 220 – R$ 360",
+  "rating": 4.7,
+  "image": "/images/pet/aspirador-vertical-hepa.webp",
+  "imageAlt": "Aspirador de pó vertical 2 em 1 cinza escuro com reservatório transparente e filtro HEPA lavável",
+  "highlights": [
+    "Sucção forte de verdade (1300W+) para puxar pelos e poeira de tapetes e cantos",
+    "Filtro HEPA lavável evita devolver poeira fina e alérgenos ao ar da sala",
+    "Acompanha bico de canto essencial para as frestas entre almofadas e rodapés"
+  ],
+  "specs": {
+    "Potência": "1300W a 1450W (escolha 127V ou 220V)",
+    "Filtragem": "Filtro HEPA removível e lavável",
+    "Modo de Uso": "Vertical (piso e tapetes) + Portátil de mão (sofá e carro)",
+    "Cabo Elétrico": "~5 metros de alcance"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=aspirador+vertical+wap+silent+speed+hepa&tag=guiacasasma07-20"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/aspirador+vertical+wap+silent+speed/"
+    }
+  ]
+}

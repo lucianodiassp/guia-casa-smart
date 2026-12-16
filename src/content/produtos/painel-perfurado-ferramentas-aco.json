@@ -1,0 +1,34 @@
+{
+  "name": "Painel Perfurado Organizador de Ferramentas em Aço com Kit de Ganchos",
+  "brand": "Vonder / Presto / Marcon",
+  "pillar": "garagem",
+  "badge": "Organização Profissional",
+  "summary": "Chapa metálica perfurada com pintura epóxi acompanhada de ganchos variados para pendurar chaves, alicates, martelo e extensões elétricas com visualização imediata.",
+  "priceRange": "Faixa: R$ 95 – R$ 190",
+  "rating": 4.8,
+  "image": "/images/garagem/painel-perfurado-ferramentas.webp",
+  "imageAlt": "Painel perfurado metálico cinza escuro organizador de ferramentas com ganchos, chaves, alicate e martelo",
+  "highlights": [
+    "Ocupa menos de 3 cm da parede — zero risco de bater a porta do carro",
+    "Ganchos reposicionáveis acompanham o crescimento da sua coleção de ferramentas",
+    "Muito mais resistente à umidade e peso do que painéis de madeira/MDF"
+  ],
+  "specs": {
+    "Material": "Chapa de aço com pintura eletrostática anticorrosiva",
+    "Profundidade": "~2 a 3 cm instalado na parede",
+    "Acessórios": "Kit de ganchos simples, duplos e porta-chaves",
+    "Fixação": "Parafusos com buchas 6 mm ou 8 mm (use nível para alinhar)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=painel+perfurado+metalico+ferramentas+ganchos&tag=guiacasasma07-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/painel-perfurado-ferramentas-metalico"
+    }
+  ]
+}

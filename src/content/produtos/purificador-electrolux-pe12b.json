@@ -1,0 +1,34 @@
+{
+  "name": "Purificador de Água Electrolux Compacto Touch Bivolt (PE12B / PA21G)",
+  "brand": "Electrolux",
+  "pillar": "utilidades",
+  "badge": "Mais Compacto para Bancadas Pequenas",
+  "summary": "Acabamento clean disponível em branco, cinza ou preto, 3 temperaturas no painel touch e tecnologia Powerjet que enche copos rapidamente.",
+  "priceRange": "Faixa: R$ 520 – R$ 760",
+  "rating": 4.7,
+  "image": "/images/utilidades/purificador-electrolux-pe12b.webp",
+  "imageAlt": "Purificador de água refrigerado compacto branco com painel touch superior e indicadores LED azuis",
+  "highlights": [
+    "Um dos menores purificadores refrigerados do mercado brasileiro (~16 cm de largura no PE12B)",
+    "3 opções de temperatura (natural, fria e gelada) com LED indicador de troca do filtro",
+    "Instalação simples acompanhada de mangueira e adaptador de ponto de água"
+  ],
+  "specs": {
+    "Refrigeração": "Placa eletrônica (Peltier)",
+    "Tensão": "Bivolt automático",
+    "Acionamento": "Painel touch eletrônico (natural, fria e gelada)",
+    "Troca do Refil": "A cada 6 meses ou 3.000 litros (Refil PAUFCB30 / Acqua Pure)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver Electrolux na Amazon",
+      "url": "https://www.amazon.com.br/s?k=purificador+agua+electrolux+pe12b+pa21g&tag=guiacasasma07-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/purificador-agua-electrolux-pe12b"
+    }
+  ]
+}

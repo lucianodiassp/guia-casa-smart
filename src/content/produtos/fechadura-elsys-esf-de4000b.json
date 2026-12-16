@@ -1,0 +1,34 @@
+{
+  "name": "Fechadura Digital de Embutir com Biometria Elsys ESF-DE4000B",
+  "brand": "Elsys",
+  "pillar": "automacao",
+  "badge": "Melhor com Biometria",
+  "summary": "Substitui a fechadura mecânica inteira com acabamento moderno em preto fosco. Oferece abertura por impressão digital direto na maçaneta, senha, cartão tag e chave mecânica de emergência.",
+  "priceRange": "Faixa: R$ 580 – R$ 790",
+  "rating": 4.7,
+  "image": "/images/automacao/fechadura-elsys-esf-de4000b.webp",
+  "imageAlt": "Fechadura digital de embutir Elsys ESF-DE4000B preta fosca com maçaneta biométrica e teclado touch",
+  "highlights": [
+    "Leitor biométrico posicionado na maçaneta abre a porta em um único movimento natural",
+    "Inclui chave física multiponto de emergência além da entrada externa de energia",
+    "Permite cadastrar dezenas de digitais e cartões de proximidade para família e prestadores"
+  ],
+  "specs": {
+    "Instalação": "Embutir — portas de madeira de 35 a 50 mm",
+    "Modos de Abertura": "Biometria, Senha, Tag RFID e Chave física multiponto",
+    "Alimentação": "4 pilhas AA alcalinas",
+    "Ambiente": "Uso interno / áreas cobertas (não expor à chuva direta)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=fechadura+digital+elsys+biometria+embutir&tag=guiacasasma07-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/fechadura-digital-elsys-biometria"
+    }
+  ]
+}

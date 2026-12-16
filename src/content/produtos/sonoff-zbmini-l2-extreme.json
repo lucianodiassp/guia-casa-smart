@@ -1,0 +1,34 @@
+{
+  "name": "Mini Interruptor Inteligente Zigbee Sem Neutro Sonoff ZBMINI-L2 Extreme",
+  "brand": "Sonoff",
+  "pillar": "automacao",
+  "badge": "Melhor Engenharia (Zero Capacitor)",
+  "summary": "Módulo ultracompacto instalado atrás do seu interruptor comum atual. Opera em protocolo Zigbee 3.0 com resposta instantânea, sem fio neutro e sem necessidade de capacitor na lâmpada.",
+  "priceRange": "Faixa: R$ 85 – R$ 135",
+  "rating": 4.9,
+  "image": "/images/automacao/sonoff-zbmini-l2-extreme.webp",
+  "imageAlt": "Mini interruptor inteligente Zigbee sem neutro Sonoff ZBMINI-L2 Extreme compacto com bornes de conexão",
+  "highlights": [
+    "Mantém 100% do acabamento original e o clique tátil dos interruptores da casa",
+    "Funciona com lâmpadas LED a partir de 3W sem piscar e sem capacitor no teto",
+    "Não sobrecarrega o roteador Wi-Fi (conecta ao hub Zigbee ou Echo 4ª geração)"
+  ],
+  "specs": {
+    "Protocolo": "Zigbee 3.0 (requer Hub Zigbee ou Echo com hub integrado)",
+    "Fiação": "Sem neutro (Fase + Retorno) — compatível com tecla comum ou pulsador",
+    "Dimensões": "39,5 × 32 × 18,4 mm (cabe na caixa 4x2 padrão Brasil)",
+    "Carga Máxima": "6A (iluminação residencial — não usar em tomadas/motores)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=sonoff+zbmini+l2+extreme&tag=guiacasasma07-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/sonoff-zbmini-l2-extreme"
+    }
+  ]
+}

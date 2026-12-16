@@ -1,0 +1,34 @@
+{
+  "name": "Purificador de Água Refrigerado Consul CPB34AS (Classe A — Bivolt)",
+  "brand": "Consul",
+  "pillar": "utilidades",
+  "badge": "Melhor Filtragem Compacta",
+  "summary": "Design moderno e compacto, bivolt automático, filtragem máxima Classe A com eficiência bacteriológica e troca de refil frontal sem precisar de ferramentas.",
+  "priceRange": "Faixa: R$ 540 – R$ 720",
+  "rating": 4.7,
+  "image": "/images/utilidades/purificador-consul-cpb34as.webp",
+  "imageAlt": "Purificador de água refrigerado compacto branco com detalhes prata e alavanca mecânica frontal",
+  "highlights": [
+    "Classificação máxima Classe A do Inmetro + retenção de bactérias comprovada",
+    "Bivolt automático: ideal para quem mora de aluguel e pode mudar de cidade/tensão",
+    "Alavanca mecânica continua liberando água filtrada natural mesmo sem energia elétrica"
+  ],
+  "specs": {
+    "Refrigeração": "Placa eletrônica (Peltier)",
+    "Classificação Inmetro": "Classe A (partículas 0,5 a 1 µm) + Bacteriológica",
+    "Tensão": "Bivolt automático (127V / 220V)",
+    "Troca do Refil": "A cada 6 meses ou 1.500 litros (Refil CIX06AX)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=purificador+agua+consul+cpb34as&tag=guiacasasma07-20"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/purificador+consul+cpb34as/"
+    }
+  ]
+}

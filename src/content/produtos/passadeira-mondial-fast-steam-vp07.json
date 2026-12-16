@@ -1,0 +1,39 @@
+{
+  "name": "Passadeira a Vapor Portátil Mondial Fast Steam VP-07 (1200W — 260 ml)",
+  "brand": "Mondial",
+  "pillar": "utilidades",
+  "badge": "Melhor Custo-Benefício",
+  "summary": "Compacta, leve e com ótimo reservatório de 260 ml. Excelente porta de entrada para desamassar camisetas, roupas de trabalho e vestidos leves em minutos.",
+  "priceRange": "Faixa: R$ 145 – R$ 210",
+  "rating": 4.7,
+  "image": "/images/utilidades/passadeira-mondial-vp07.webp",
+  "imageAlt": "Passadeira a vapor portátil compacta branca e azul marinho com reservatório removível e bico em inox",
+  "highlights": [
+    "Reservatório de 260 ml garante autonomia para 3 a 4 peças sem reabastecer",
+    "Trava de vapor contínuo evita segurar o gatilho o tempo inteiro",
+    "Acompanha escova acessória para remover fiapos e abrir fibras de tecidos grossos"
+  ],
+  "specs": {
+    "Potência": "1200W (escolha 127V ou 220V)",
+    "Reservatório": "260 ml removível",
+    "Aquecimento": "30 a 40 segundos",
+    "Acessórios": "Escova auxiliar para tecidos pesados e fiapos"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver Mondial VP-07 na Amazon",
+      "url": "https://www.amazon.com.br/s?k=passadeira+vapor+portatil+mondial+vp+07&tag=guiacasasma07-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/passadeira-vapor-mondial-vp-07"
+    },
+    {
+      "store": "shopee",
+      "label": "Ver na Shopee",
+      "url": "https://shopee.com.br/search?keyword=passadeira+vapor+portatil+mondial+vp07"
+    }
+  ]
+}
