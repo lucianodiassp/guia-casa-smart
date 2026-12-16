@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/layout/ArticleCard.astro';
 import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import { getPublishedArticles } from '../lib/articles';
 import { PILLAR_LIST } from '../lib/pillars';
+
+const articles = await getPublishedArticles();
 
 const breadcrumbs = [
   { name: 'Início', href: '/' },
@@ -67,6 +71,21 @@ const breadcrumbs = [
           >
             {pillar.name}
           </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Catálogo completo de guias publicados -->
+    <div class="mt-12 border-t border-slate-200 pt-10 dark:border-slate-800">
+      <h2 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+        Todos os guias publicados ({articles.length})
+      </h2>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        Explore o acervo completo do portal enquanto refina sua busca acima.
+      </p>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        {articles.map((article) => (
+          <ArticleCard article={article} />
         ))}
       </div>
     </div>

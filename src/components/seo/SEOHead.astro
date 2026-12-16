@@ -62,31 +62,37 @@ const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION;
 
-// Schema JSON-LD: WebSite / Organization
+// Schema JSON-LD: WebSite / Organization (emitido apenas na Home indexável)
 const sameAsLinks = Object.values(SITE.social).filter(Boolean);
+const publisherLogoUrl = new URL(SITE.defaultOgImage, SITE.url).toString();
+const isHomePage = canonicalPath === '/' && !noindex;
+const isEditorialTeam =
+  authorName === SITE.defaultAuthor.name || authorName.toLowerCase().startsWith('equipe');
 
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE.name,
-  url: SITE.url,
-  inLanguage: 'pt-BR',
-  publisher: {
-    '@type': 'Organization',
-    name: SITE.name,
-    url: SITE.url,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${SITE.url}/favicon.svg`,
-    },
-    sameAs: sameAsLinks,
-  },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${SITE.url}/busca/?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
-};
+const websiteSchema = isHomePage
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: SITE.url,
+      inLanguage: 'pt-BR',
+      publisher: {
+        '@type': 'Organization',
+        name: SITE.name,
+        url: SITE.url,
+        logo: {
+          '@type': 'ImageObject',
+          url: publisherLogoUrl,
+        },
+        sameAs: sameAsLinks,
+      },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE.url}/busca/?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    }
+  : null;
 
 // Schema JSON-LD: Article
 const articleSchema =
@@ -107,7 +113,7 @@ const articleSchema =
         datePublished: publishedTime?.toISOString(),
         dateModified: (modifiedTime ?? publishedTime)?.toISOString(),
         author: {
-          '@type': 'Person',
+          '@type': isEditorialTeam ? 'Organization' : 'Person',
           name: authorName,
           url: `${SITE.url}/sobre/`,
         },
@@ -117,7 +123,7 @@ const articleSchema =
           url: SITE.url,
           logo: {
             '@type': 'ImageObject',
-            url: `${SITE.url}/favicon.svg`,
+            url: publisherLogoUrl,
           },
           sameAs: sameAsLinks,
         },
@@ -227,7 +233,7 @@ const breadcrumbSchema =
 </script>
 
 <!-- Dados Estruturados JSON-LD -->
-{type === 'website' && (
+{websiteSchema && (
   <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
 )}
 {articleSchema && (

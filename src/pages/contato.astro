@@ -229,7 +229,7 @@ const breadcrumbs = [
           formData.forEach(function (val, key) {
             payload[key] = val;
           });
-          payload.botcheck = '';
+          payload.botcheck = Boolean(formData.get('botcheck'));
           requestInit = {
             method: 'POST',
             headers: {

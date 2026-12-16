@@ -9,13 +9,14 @@ Options -Indexes
 ErrorDocument 404 /404.html
 
 # ------------------------------------------------------------------------------
-# 1. Redirecionamento permanente 301: HTTP -> HTTPS
+# 1. Redirecionamento permanente 301: HTTP -> HTTPS e www -> domínio canônico
 # ------------------------------------------------------------------------------
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  RewriteCond %{HTTPS} off
-  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.guiacasasmart\.com$ [NC]
+  RewriteRule ^(.*)$ https://guiacasasmart.com%{REQUEST_URI} [L,R=301]
 </IfModule>
 
 # ------------------------------------------------------------------------------
@@ -51,29 +52,45 @@ ErrorDocument 404 /404.html
   ExpiresByType text/xml "access plus 1 hour"
   ExpiresByType application/rss+xml "access plus 1 hour"
 
-  # Imagens e fontes
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/avif "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/x-icon "access plus 1 year"
+  # Imagens e fontes (sem hash no nome — cache de 30 dias)
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/avif "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
   ExpiresByType font/woff2 "access plus 1 year"
 
-  # CSS, JS e índice estático Pagefind
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType text/javascript "access plus 1 year"
-  ExpiresByType application/wasm "access plus 1 month"
+  # CSS, JS e WASM (revalidação curta por padrão; /_astro/ recebe 1 ano imutável abaixo)
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType application/wasm "access plus 1 day"
+</IfModule>
+
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/_astro/" IS_ASTRO_ASSET
+  SetEnvIf Request_URI "^/pagefind/" IS_PAGEFIND_ASSET
 </IfModule>
 
 <IfModule mod_headers.c>
-  # Assets com hash do Astro podem ser cacheados de forma imutável
-  <FilesMatch "\.(webp|avif|svg|png|jpe?g|ico|woff2|css|js)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
+  # Imagens e fontes sem hash: 30 dias com revalidação suave
+  <FilesMatch "\.(webp|avif|svg|png|jpe?g|ico|woff2)$">
+    Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
   </FilesMatch>
 
-  # HTML sempre revalidado para refletir novos guias rapidamente
+  # CSS/JS/WASM genéricos: revalidação diária
+  <FilesMatch "\.(css|js|wasm)$">
+    Header set Cache-Control "public, max-age=86400, must-revalidate"
+  </FilesMatch>
+
+  # Índice estático Pagefind: revalidação de 1h para refletir novos guias rapidamente
+  Header set Cache-Control "public, max-age=3600, must-revalidate" env=IS_PAGEFIND_ASSET
+
+  # Assets com hash de conteúdo gerados pelo Astro em /_astro/: 1 ano imutável
+  Header set Cache-Control "public, max-age=31536000, immutable" env=IS_ASTRO_ASSET
+
+  # HTML e XML sempre revalidados para refletir novos guias imediatamente
   <FilesMatch "\.(html|xml)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
