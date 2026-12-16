@@ -36,5 +36,63 @@ const { pagefindIgnore = false, ...seoProps } = Astro.props;
     </main>
 
     <Footer />
+
+    <script is:inline>
+      (function () {
+        if (window.__gcsAffiliateTrackingBound) return;
+        window.__gcsAffiliateTrackingBound = true;
+
+        function inferStore(href) {
+          try {
+            var host = new URL(href, window.location.origin).hostname.toLowerCase();
+            if (host.includes('amazon') || host.includes('amzn.')) return 'amazon';
+            if (host.includes('mercadolivre') || host.includes('meli.la')) return 'mercadolivre';
+            if (host.includes('magalu') || host.includes('magazineluiza') || host.includes('divulgador.magalu')) return 'magalu';
+            if (host.includes('shopee') || host.includes('shope.ee')) return 'shopee';
+          } catch (e) {}
+          return 'outro';
+        }
+
+        document.addEventListener(
+          'click',
+          function (event) {
+            try {
+              var target = event.target;
+              if (!target || typeof target.closest !== 'function') return;
+              var link = target.closest('a[data-affiliate-link], a[rel~="sponsored"]');
+              if (!link) return;
+
+              var href = link.getAttribute('href') || '';
+              var path = window.location.pathname || '/';
+              var slugMatch = path.match(/^\/artigos\/([^/]+)\/?$/);
+              var payload = {
+                store: link.dataset.affiliateStore || inferStore(href),
+                product_id: link.dataset.affiliateProductId || 'inline',
+                product_name: (link.dataset.affiliateProduct || link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 120),
+                placement: link.dataset.affiliatePlacement || 'inline_link',
+                article_slug: slugMatch ? slugMatch[1] : path,
+                link_url: href,
+                transport_type: 'beacon',
+              };
+
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'affiliate_click', payload);
+              }
+              if (typeof window.plausible === 'function') {
+                window.plausible('Affiliate Click', {
+                  props: {
+                    store: payload.store,
+                    product_id: payload.product_id,
+                    placement: payload.placement,
+                    article_slug: payload.article_slug,
+                  },
+                });
+              }
+            } catch (e) {}
+          },
+          { passive: true }
+        );
+      })();
+    </script>
   </body>
 </html>

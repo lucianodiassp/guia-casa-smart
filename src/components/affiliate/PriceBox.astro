@@ -11,7 +11,9 @@ export interface AffiliateOffer {
 export interface Props {
   offers: AffiliateOffer[];
   priceRange?: string;
+  productId?: string;
   productName?: string;
+  placement?: string;
   compact?: boolean;
   showDisclaimer?: boolean;
 }
@@ -19,7 +21,9 @@ export interface Props {
 const {
   offers,
   priceRange,
+  productId,
   productName,
+  placement = 'price_box',
   compact = false,
   showDisclaimer = true,
 } = Astro.props;
@@ -61,6 +65,11 @@ const {
           target="_blank"
           rel="nofollow sponsored noopener noreferrer"
           aria-label={productName ? `${ctaText} — ${productName}` : ctaText}
+          data-affiliate-link="true"
+          data-affiliate-store={offer.store}
+          data-affiliate-product-id={productId}
+          data-affiliate-product={productName}
+          data-affiliate-placement={placement}
           class:list={[
             'group inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-center text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900',
             cfg.buttonClass,

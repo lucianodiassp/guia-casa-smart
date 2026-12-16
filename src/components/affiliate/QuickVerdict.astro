@@ -81,6 +81,10 @@ const storeCfg = STORE_CONFIG[ctaStore] ?? STORE_CONFIG.outro;
         href={ctaUrl}
         target="_blank"
         rel="nofollow sponsored noopener noreferrer"
+        data-affiliate-link="true"
+        data-affiliate-store={ctaStore}
+        data-affiliate-product={winner}
+        data-affiliate-placement="quick_verdict"
         class:list={[
           'inline-flex items-center justify-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-bold transition-all',
           storeCfg.buttonClass,

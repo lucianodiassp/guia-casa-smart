@@ -28,6 +28,7 @@ const resolvedRows = await Promise.all(
     const entry = row.productId ? await getEntry('produtos', row.productId) : undefined;
     const primaryOffer = entry?.data.offers[0];
     return {
+      productId: row.productId,
       name: row.name ?? entry?.data.name ?? 'Item',
       badge: row.badge ?? entry?.data.badge,
       highlighted: row.highlighted ?? false,
@@ -101,6 +102,11 @@ const resolvedRows = await Promise.all(
                     href={row.ctaUrl}
                     target="_blank"
                     rel="nofollow sponsored noopener noreferrer"
+                    data-affiliate-link="true"
+                    data-affiliate-store={row.ctaStore}
+                    data-affiliate-product-id={row.productId}
+                    data-affiliate-product={row.name}
+                    data-affiliate-placement="comparison_table"
                     class:list={[
                       'inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors',
                       storeCfg.buttonClass,
