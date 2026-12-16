@@ -1,0 +1,35 @@
+{
+  "name": "Câmera Veicular Full HD Intelbras DC 3102 com Wi-Fi e App Mibo Car",
+  "brand": "Intelbras",
+  "pillar": "garagem",
+  "badge": "Melhor Garantia no Brasil",
+  "summary": "Câmera veicular compacta homologada pela Anatel com gravação Full HD 1080p, campo de visão de 130°, sensor de colisão e suporte técnico oficial em todo o Brasil.",
+  "priceRange": "Faixa: R$ 360 – R$ 490",
+  "rating": 4.7,
+  "image": "/images/garagem/dashcam-intelbras-dc3102.webp",
+  "imageAlt": "Câmera veicular compacta Full HD Intelbras preta com lente angular e suporte de para-brisa",
+  "highlights": [
+    "Garantia oficial de 1 ano, nota fiscal nacional e suporte Intelbras no Brasil",
+    "Instalação plug-and-play no carregador veicular 12V já incluso na caixa",
+    "Homologada pela Anatel e acesso aos clipes pelo celular via Wi-Fi"
+  ],
+  "specs": {
+    "Resolução": "Full HD 1080p (30 fps)",
+    "Ângulo de Visão": "130° diagonal",
+    "Conectividade": "Wi-Fi + App Mibo Car (iOS e Android)",
+    "Armazenamento": "microSD até 128 GB (Classe 10 / High Endurance)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=camera+veicular+intelbras+dc+3102&tag=guiacasasma07-20",
+      "note": "Garantia oficial no Brasil"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/camera+veicular+intelbras+dc+3102/"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Chave Ajustável (Inglesa) 10 Polegadas em Aço Cromo Vanádio (Tramontina / Vonder)",
+  "brand": "Tramontina / Vonder",
+  "pillar": "consertos",
+  "badge": "Indispensável na Hidráulica",
+  "summary": "Mordentes lisos com abertura regulável até 30 mm e cabo emborrachado ergonômico. Solta porcas de torneiras, registros, sifões e engates flexíveis sem riscar o acabamento cromado.",
+  "priceRange": "Faixa: R$ 45 – R$ 80",
+  "rating": 4.8,
+  "image": "/images/consertos/chave-inglesa-10.webp",
+  "imageAlt": "Chave inglesa ajustável de 10 polegadas em aço escovado com cabo emborrachado ergonômico",
+  "highlights": [
+    "Boca lisa não marca nem descasca peças cromadas da pia e do banheiro",
+    "Substitui dezenas de chaves fixas de medidas diferentes em reparos domésticos",
+    "Escala milimetrada gravada na cabeça facilita o ajuste rápido na porca"
+  ],
+  "specs": {
+    "Comprimento": "10 polegadas (aprox. 250 mm)",
+    "Abertura Máxima": "Até 30 mm",
+    "Material": "Aço cromo vanádio fosfatizado ou cromado",
+    "Indicação": "Torneiras, engates flexíveis, registros e conexões de gás"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=chave+inglesa+ajustavel+10+tramontina+vonder&tag=guiacasasma07-20",
+      "note": "Alta durabilidade e envio Prime"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/chave-inglesa-ajustavel-10-tramontina"
+    }
+  ]
+}

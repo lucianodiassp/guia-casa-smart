@@ -1,0 +1,40 @@
+{
+  "name": "Sensor de Abertura Porta/Janela Wi-Fi Tuya / Smart Life",
+  "brand": "Ekaza / Compatível Tuya",
+  "pillar": "automacao",
+  "badge": "Upgrade de Baixo Custo",
+  "summary": "Pequeno sensor magnético colado com fita 3M na porta de entrada ou janela. Envia alerta no celular e aciona rotinas automáticas na Alexa para acender luzes assim que você chega.",
+  "priceRange": "Faixa: R$ 45 – R$ 75",
+  "rating": 4.6,
+  "image": "/images/automacao/sensor-abertura-wifi.webp",
+  "imageAlt": "Sensor magnético inteligente Wi-Fi branco de duas peças para porta e janela",
+  "highlights": [
+    "Instalação sem furos usando fita dupla face 3M inclusa",
+    "Dispara rotinas de boas-vindas ou avisos sonoros direto na Alexa",
+    "Funciona com 2 pilhas AAA com autonomia média de 4 a 6 meses"
+  ],
+  "specs": {
+    "Conectividade": "Wi-Fi 2,4 GHz (sem hub)",
+    "Ecossistema": "Smart Life / Tuya / Alexa / Google Assistente",
+    "Alimentação": "2 pilhas AAA (alerta de bateria fraca no app)",
+    "Fixação": "Fita dupla face 3M ou parafusos inclusos"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=sensor+abertura+porta+janela+wifi+ekaza+tuya&tag=guiacasasma07-20",
+      "note": "Entrega rápida Prime"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/sensor-abertura-porta-wifi-alexa"
+    },
+    {
+      "store": "shopee",
+      "label": "Ver na Shopee",
+      "url": "https://shopee.com.br/search?keyword=sensor+abertura+porta+wifi+tuya"
+    }
+  ]
+}

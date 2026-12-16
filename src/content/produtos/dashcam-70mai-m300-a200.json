@@ -1,0 +1,40 @@
+{
+  "name": "Câmera Veicular 70mai Dash Cam (M300 1296p / A200 Dual HDR)",
+  "brand": "70mai (Xiaomi Ecosystem)",
+  "pillar": "garagem",
+  "badge": "Melhor Óptica Custo-Benefício",
+  "summary": "Gravação em loop com sensor G (trava automaticamente o vídeo em colisões), visão noturna WDR/HDR superior às câmeras genéricas e download rápido via Wi-Fi no aplicativo 70mai.",
+  "priceRange": "Faixa: R$ 320 – R$ 680",
+  "rating": 4.8,
+  "image": "/images/garagem/dashcam-70mai.webp",
+  "imageAlt": "Câmera veicular dashcam cilíndrica compacta 70mai preta fosca com lente grande angular",
+  "highlights": [
+    "Sensor de impacto (G-Sensor) protege o vídeo do sinistro contra sobrescrita",
+    "Adesivo eletrostático incluído permite instalar e remover sem danificar o insulfilm",
+    "App em português baixa clipes de 1 minuto direto para WhatsApp ou seguradora"
+  ],
+  "specs": {
+    "Resolução": "1296p QHD (M300) ou 1080p HDR 60fps Dual (A200)",
+    "Ângulo de Visão": "130° a 140° (cobre até 3 faixas)",
+    "Conectividade": "Wi-Fi integrado + App 70mai (iOS e Android)",
+    "Armazenamento": "microSD até 128 GB (recomenda-se High Endurance U3/V30)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver modelos 70mai na Amazon",
+      "url": "https://www.amazon.com.br/s?k=dashcam+70mai+m300+a200&tag=guiacasasma07-20",
+      "note": "Modelos M300 e A200 Dual com envio rápido"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/dashcam-70mai-m300-a200"
+    },
+    {
+      "store": "shopee",
+      "label": "Ver na Shopee",
+      "url": "https://shopee.com.br/search?keyword=dashcam+70mai+a200"
+    }
+  ]
+}

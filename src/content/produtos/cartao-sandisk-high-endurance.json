@@ -1,0 +1,35 @@
+{
+  "name": "Cartão de Memória SanDisk High Endurance 64GB ou 128GB (U3 / V30)",
+  "brand": "SanDisk",
+  "pillar": "garagem",
+  "badge": "Obrigatório para Dashcam",
+  "summary": "Cartão microSD projetado especificamente para gravação contínua 24/7 em câmeras veiculares e de segurança, suportando milhares de ciclos de sobrescrita e calor extremo no para-brisa.",
+  "priceRange": "Faixa: R$ 75 – R$ 135",
+  "rating": 4.9,
+  "image": "/images/garagem/cartao-sandisk-high-endurance.webp",
+  "imageAlt": "Cartão de memória microSD High Endurance branco e cinza para câmeras veiculares",
+  "highlights": [
+    "Resistente a temperaturas extremas (-25 °C a 85 °C) em carros estacionados no sol",
+    "Classificação Classe 10 / U3 / V30 grava 1080p, 1296p e 4K sem engasgos",
+    "Evita erro de cartão corrompido justamente no momento de um sinistro"
+  ],
+  "specs": {
+    "Capacidades Recomendadas": "64 GB (até 5.000h) ou 128 GB (até 10.000h)",
+    "Classe de Velocidade": "Classe 10 / UHS-I U3 / Vídeo V30",
+    "Resistência Térmica": "-25 °C a 85 °C (à prova de choque e água)",
+    "Compatibilidade": "Dashcams 70mai, Intelbras, Viofo e câmeras Wi-Fi"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver SanDisk High Endurance na Amazon",
+      "url": "https://www.amazon.com.br/s?k=sandisk+high+endurance+128gb+microsd&tag=guiacasasma07-20",
+      "note": "Prefira vendido e entregue pela Amazon para evitar falsificações"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/sandisk-high-endurance-128gb"
+    }
+  ]
+}

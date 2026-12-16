@@ -1,0 +1,34 @@
+{
+  "name": "Reparo Mecanismo MVS 1/4 de Volta Cerâmico (Padrão Deca / Blukit)",
+  "brand": "Blukit / Deca",
+  "pillar": "consertos",
+  "badge": "Peça de Reposição Durável",
+  "summary": "Cartucho de vedação em latão com discos cerâmicos de alta durabilidade, compatível com a grande maioria das torneiras de bancada e parede 1/4 de volta vendidas no Brasil.",
+  "priceRange": "Faixa: R$ 22 – R$ 45",
+  "rating": 4.7,
+  "image": "/images/consertos/reparo-mvs-quarto-volta.webp",
+  "imageAlt": "Mecanismo reparo MVS 1/4 de volta em latão com estria metálica, disco cerâmico e anéis O-ring",
+  "highlights": [
+    "Discos cerâmicos resistem a dezenas de milhares de acionamentos sem endurecer",
+    "Substituição rápida em 15 minutos sem retirar a torneira da pia ou da parede",
+    "Disponível em versão abertura horária e anti-horária (estria padrão Deca 16 dentes)"
+  ],
+  "specs": {
+    "Mecanismo": "Vedação cerâmica 1/4 de volta (90°)",
+    "Corpo": "Liga de cobre (latão) com anéis O-ring em borracha nitrílica",
+    "Padrão de Estria": "Deca (16 estrias) — confira sua peça antes da compra",
+    "Temperatura Máxima": "Até 70 °C (água fria e quente)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver reparos 1/4 de volta na Amazon",
+      "url": "https://www.amazon.com.br/s?k=reparo+mvs+1+4+volta+blukit+deca&tag=guiacasasma07-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/reparo-mvs-1-4-volta-blukit"
+    }
+  ]
+}
