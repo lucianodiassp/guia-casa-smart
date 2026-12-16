@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import { SITE } from '../lib/site';
+
+const breadcrumbs = [
+  { name: 'Início', href: '/' },
+  { name: 'Termos de Uso', href: '/termos-de-uso/' },
+];
+---
+
+<BaseLayout
+  title="Termos de Uso"
+  description="Leia os Termos de Uso do Guia Casa Smart: regras de utilização do conteúdo, isenção de responsabilidade técnica, direitos autorais e links externos."
+  canonicalPath="/termos-de-uso/"
+  breadcrumbs={breadcrumbs}
+  pagefindIgnore={true}
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="border-b border-slate-200 pb-8 dark:border-slate-800">
+      <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+        Institucional &amp; Condições de Navegação
+      </p>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        Termos de Uso
+      </h1>
+      <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">
+        Última atualização: dezembro de 2026 • Portal: {SITE.name} ({SITE.domain})
+      </p>
+    </header>
+
+    <div class="prose-article mt-8">
+      <p>
+        Bem-vindo ao <strong>{SITE.name}</strong> ({SITE.domain}). Ao acessar, navegar ou utilizar qualquer conteúdo, guia, comparativo ou ferramenta disponível neste portal, você declara ter lido e concordado com estes Termos de Uso. Caso não concorde com alguma condição abaixo, recomendamos não utilizar o site.
+      </p>
+
+      <h2>1. Objeto e natureza do conteúdo</h2>
+      <p>
+        O <strong>{SITE.name}</strong> é um portal editorial independente com finalidade exclusivamente informativa e educacional. Publicamos guias práticos, tutoriais de uso doméstico, comparativos de produtos e ferramentas de cálculo voltados para automação residencial, cuidados com pets, garagem e carro, pequenos consertos e utilidades do lar no Brasil.
+      </p>
+      <p>
+        Nosso conteúdo é elaborado com base em pesquisa técnica, manuais de fabricantes e critérios de uso cotidiano, mas <strong>não substitui</strong> a orientação de profissionais legalmente habilitados nem o manual oficial de cada equipamento.
+      </p>
+
+      <h2>2. Isenção de responsabilidade técnica e segurança</h2>
+      <p>
+        O leitor é integralmente responsável pela forma como aplica as informações publicadas neste site. Em especial:
+      </p>
+      <ul>
+        <li>
+          <strong>Instalações elétricas e automação:</strong> intervenções em quadros de energia, interruptores, disjuntores ou fiação envolvem risco de choque elétrico e curto-circuito. Desligue sempre o disjuntor correspondente e, em caso de dúvida ou ausência de experiência, contrate um eletricista qualificado conforme a norma ABNT NBR 5410.
+        </li>
+        <li>
+          <strong>Reparos hidráulicos e manutenção doméstica:</strong> feche registros de água, utilize equipamentos de proteção individual (EPIs) adequados e consulte um profissional quando a intervenção envolver tubulações embutidas, gás ou estrutura do imóvel.
+        </li>
+        <li>
+          <strong>Acessórios automotivos:</strong> instalações elétricas no veículo (como câmeras veiculares ligadas à caixa de fusíveis) devem respeitar o manual do carro e as normas de garantia da montadora.
+        </li>
+        <li>
+          <strong>Cuidados com pets:</strong> dicas de higiene, hidratação e rotina não substituem diagnóstico, prescrição ou acompanhamento de médico-veterinário.
+        </li>
+      </ul>
+      <p>
+        O <strong>{SITE.name}</strong> não se responsabiliza por danos materiais, acidentes pessoais, perda de garantia de equipamentos ou prejuízos decorrentes da execução inadequada de procedimentos descritos nos artigos.
+      </p>
+
+      <h2>3. Calculadoras e ferramentas interativas</h2>
+      <p>
+        As ferramentas disponibilizadas na seção <a href="/ferramentas/">Calculadoras &amp; Ferramentas</a> (como estimativas de consumo elétrico) fornecem <strong>resultados aproximados</strong> para fins de referência. Os valores reais na sua conta de energia podem variar conforme bandeiras tarifárias, impostos estaduais, eficiência real do aparelho e hábitos de uso.
+      </p>
+
+      <h2>4. Links externos, lojas parceiras e publicidade</h2>
+      <p>
+        Para conveniência do leitor e sustentabilidade do portal, exibimos anúncios (incluindo via <strong>Google AdSense</strong>) e links de afiliados para lojas terceiras, como Amazon, Mercado Livre, Shopee e Magalu.
+      </p>
+      <ul>
+        <li>
+          O <strong>{SITE.name}</strong> não vende produtos diretamente, não intermedeia pagamentos e não realiza entregas.
+        </li>
+        <li>
+          Preços, disponibilidade de estoque, prazos de entrega, trocas, devoluções e garantias são de responsabilidade exclusiva da loja ou do fabricante onde a compra for concluída.
+        </li>
+        <li>
+          Consulte os detalhes de transparência comercial em nosso <a href="/aviso-afiliados/">Aviso de Afiliados</a> e o tratamento de cookies e dados em nossa <a href="/politica-privacidade/">Política de Privacidade</a>.
+        </li>
+      </ul>
+
+      <h2>5. Propriedade intelectual e direitos autorais</h2>
+      <p>
+        Salvo indicação expressa em contrário, todos os textos, tabelas comparativas, ilustrações originais, código-fonte, identidade visual e organização editorial publicados em <strong>{SITE.domain}</strong> são protegidos pela Lei de Direitos Autorais (Lei nº 9.610/1998).
+      </p>
+      <ul>
+        <li>
+          <strong>Uso permitido:</strong> você pode ler, compartilhar links para nossas páginas e citar trechos breves desde que informe a fonte com link direto para o artigo original.
+        </li>
+        <li>
+          <strong>Uso proibido:</strong> é vedada a reprodução integral, cópia automatizada (<em>scraping</em> para republicação) ou exploração comercial do conteúdo sem autorização prévia por escrito.
+        </li>
+      </ul>
+      <p>
+        Marcas comerciais, nomes de produtos e logotipos eventualmente citados pertencem aos seus respectivos proprietários e são mencionados apenas em caráter informativo e descritivo.
+      </p>
+
+      <h2>6. Conduta do usuário</h2>
+      <p>
+        Ao interagir com o site (por exemplo, via formulário de contato), o usuário compromete-se a fornecer informações verídicas e a não praticar atos ilícitos, envio de spam, tentativas de invasão, sobrecarga automatizada de servidores ou violação de direitos de terceiros.
+      </p>
+
+      <h2>7. Disponibilidade, alterações e legislação aplicável</h2>
+      <p>
+        Podemos atualizar, corrigir ou remover artigos, ferramentas e cláusulas destes Termos de Uso a qualquer momento, sem aviso prévio, mantendo sempre a data da última revisão no topo desta página. Embora empreguemos boas práticas para manter o portal no ar de forma contínua, não garantimos disponibilidade ininterrupta em razão de manutenções técnicas ou falhas de terceiros.
+      </p>
+      <p>
+        Estes Termos de Uso são regidos pelas leis da República Federativa do Brasil, incluindo o Marco Civil da Internet (Lei nº 12.965/2014) e a LGPD (Lei nº 13.709/2018).
+      </p>
+
+      <h2>8. Contato</h2>
+      <p>
+        Dúvidas sobre estes Termos de Uso, solicitações de correção editorial ou notificações relacionadas a direitos autorais podem ser enviadas pela nossa <a href="/contato/">página de contato</a> ou diretamente para o e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

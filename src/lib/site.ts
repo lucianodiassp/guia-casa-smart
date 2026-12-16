@@ -25,4 +25,5 @@ export const INSTITUTIONAL_LINKS = [
   { label: 'Contato', href: '/contato/' },
   { label: 'Aviso de Afiliados', href: '/aviso-afiliados/' },
   { label: 'Política de Privacidade', href: '/politica-privacidade/' },
+  { label: 'Termos de Uso', href: '/termos-de-uso/' },
 ] as const;
