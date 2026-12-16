@@ -14,7 +14,7 @@ jobs:
   build-and-deploy:
     name: Build estático e envio para Hostinger
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout do repositório
@@ -73,6 +73,12 @@ jobs:
           FTP_PORT=$(printf '%s' "$FTP_PORT_RAW" | tr -d '\r\n' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')
           FTP_PROTOCOL=$(printf '%s' "$FTP_PROTOCOL_RAW" | tr -d '\r\n' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g' | tr '[:upper:]' '[:lower:]')
           FTP_SERVER_DIR=$(printf '%s' "$FTP_SERVER_DIR_RAW" | tr -d '\r\n' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')
+          FTP_SERVER_DIR_CLEAN="${FTP_SERVER_DIR%/}"
+          if [ -z "$FTP_SERVER_DIR_CLEAN" ]; then
+            FTP_IMAGES_DIR="/images"
+          else
+            FTP_IMAGES_DIR="${FTP_SERVER_DIR_CLEAN}/images"
+          fi
           export LFTP_PASSWORD=$(printf '%s' "$FTP_PASSWORD_RAW" | tr -d '\r\n')
 
           if [ "$FTP_PROTOCOL" = "ftps" ]; then
@@ -90,20 +96,23 @@ jobs:
 
           cat >> ~/.lftprc <<'LFTPRC'
           set cmd:fail-exit true
-          set net:timeout 30
-          set net:max-retries 4
+          set net:timeout 20
+          set net:max-retries 3
+          set net:persist-retries 2
           set net:reconnect-interval-base 5
           set net:reconnect-interval-multiplier 1
           set ftp:passive-mode true
           set ftp:nop-interval 10
+          set ftp:use-mdtm no
           set xfer:clobber true
           LFTPRC
 
           MAX_ATTEMPTS=3
           for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
             echo "=== Tentativa de deploy FTP $attempt/$MAX_ATTEMPTS (porta $FTP_PORT, protocolo $FTP_PROTOCOL) ==="
-            if lftp --env-password -u "$FTP_USERNAME" -p "$FTP_PORT" "$FTP_SERVER" <<EOF 2>&1 | tee /tmp/lftp.log
-          mirror --reverse --delete --no-perms --verbose --parallel=2 --exclude-glob .well-known/ --exclude-glob .well-known/** --exclude-glob cgi-bin/ --exclude-glob cgi-bin/** --exclude-glob .git* --exclude-glob .git*/** --exclude-glob .ftp-deploy-sync-state.json ./dist/ "$FTP_SERVER_DIR"
+            if timeout --kill-after=15 180 lftp --env-password -u "$FTP_USERNAME" -p "$FTP_PORT" "$FTP_SERVER" <<EOF 2>&1 | tee /tmp/lftp.log
+          mirror --reverse --delete --no-perms --verbose --exclude-glob .well-known/ --exclude-glob .well-known/** --exclude-glob cgi-bin/ --exclude-glob cgi-bin/** --exclude-glob .git* --exclude-glob .git*/** --exclude-glob .ftp-deploy-sync-state.json --exclude-glob images/ --exclude-glob images/** ./dist/ "$FTP_SERVER_DIR"
+          mirror --reverse --delete --no-perms --ignore-time --verbose ./dist/images/ "$FTP_IMAGES_DIR"
           bye
           EOF
             then
@@ -111,7 +120,8 @@ jobs:
               exit 0
             fi
 
-            echo "Falha transitória na tentativa $attempt/$MAX_ATTEMPTS."
+            echo "Falha transitória na tentativa $attempt/$MAX_ATTEMPTS (timeout ou erro FTP):"
+            tail -n 5 /tmp/lftp.log || true
             if [ "$attempt" -lt "$MAX_ATTEMPTS" ]; then
               echo "Aguardando 15 segundos antes de tentar novamente..."
               sleep 15
