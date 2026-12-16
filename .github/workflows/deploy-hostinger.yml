@@ -86,7 +86,7 @@ jobs:
               set ftp:passive-mode true;
               set ftp:nop-interval 10;
               set xfer:clobber true;
-              mirror --reverse --delete --overwrite --verbose --parallel=2 \
+              mirror --reverse --delete --no-perms --verbose --parallel=2 \
                 --exclude-glob .well-known/ \
                 --exclude-glob .well-known/** \
                 --exclude-glob cgi-bin/ \
@@ -96,7 +96,7 @@ jobs:
                 --exclude-glob .ftp-deploy-sync-state.json \
                 ./dist/ \"$FTP_SERVER_DIR\";
               bye
-            "; then
+            " 2>&1 | tee /tmp/lftp.log; then
               echo "=== Deploy na Hostinger concluído com sucesso! ==="
               exit 0
             fi
@@ -108,5 +108,6 @@ jobs:
             fi
           done
 
-          echo "Erro: todas as $MAX_ATTEMPTS tentativas de deploy FTP falharam."
+          LAST_ERR=$(tail -n 5 /tmp/lftp.log | tr '\n' ' ')
+          echo "::error::Falha no deploy lftp após $MAX_ATTEMPTS tentativas: $LAST_ERR"
           exit 1
