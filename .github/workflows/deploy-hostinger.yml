@@ -90,18 +90,24 @@ jobs:
           LFTPRC
           else
             cat > ~/.lftprc <<'LFTPRC'
-          set ftp:ssl-allow false
+          set ftp:ssl-allow true
+          set ftp:ssl-force false
+          set ftp:ssl-protect-data false
+          set ssl:verify-certificate false
           LFTPRC
           fi
 
           cat >> ~/.lftprc <<'LFTPRC'
           set cmd:fail-exit true
+          set dns:order "inet"
           set net:timeout 20
           set net:max-retries 3
           set net:persist-retries 2
           set net:reconnect-interval-base 5
           set net:reconnect-interval-multiplier 1
           set ftp:passive-mode true
+          set ftp:prefer-epsv no
+          set ftp:fix-pasv-address yes
           set ftp:nop-interval 10
           set ftp:use-mdtm no
           set xfer:clobber true
@@ -110,7 +116,8 @@ jobs:
           MAX_ATTEMPTS=3
           for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
             echo "=== Tentativa de deploy FTP $attempt/$MAX_ATTEMPTS (porta $FTP_PORT, protocolo $FTP_PROTOCOL) ==="
-            if timeout --kill-after=15 180 lftp --env-password -u "$FTP_USERNAME" -p "$FTP_PORT" "$FTP_SERVER" <<EOF 2>&1 | tee /tmp/lftp.log
+            if timeout --kill-after=15 180 lftp --env-password -u "$FTP_USERNAME" -p "$FTP_PORT" "$FTP_SERVER" <<EOF 2>&1 | sed -u -E 's/(PASS ).*/\1********/I' | tee /tmp/lftp.log
+          debug 3
           mirror --reverse --delete --no-perms --verbose --exclude-glob .well-known/ --exclude-glob .well-known/** --exclude-glob cgi-bin/ --exclude-glob cgi-bin/** --exclude-glob .git* --exclude-glob .git*/** --exclude-glob .ftp-deploy-sync-state.json --exclude-glob images/ --exclude-glob images/** ./dist/ "$FTP_SERVER_DIR"
           mirror --reverse --delete --no-perms --ignore-time --verbose ./dist/images/ "$FTP_IMAGES_DIR"
           bye
@@ -121,13 +128,13 @@ jobs:
             fi
 
             echo "Falha transitória na tentativa $attempt/$MAX_ATTEMPTS (timeout ou erro FTP):"
-            tail -n 5 /tmp/lftp.log || true
+            tail -n 15 /tmp/lftp.log || true
             if [ "$attempt" -lt "$MAX_ATTEMPTS" ]; then
               echo "Aguardando 15 segundos antes de tentar novamente..."
               sleep 15
             fi
           done
 
-          LAST_ERR=$(tail -n 5 /tmp/lftp.log | tr '\n' ' ')
+          LAST_ERR=$(tail -n 15 /tmp/lftp.log | tr '\n' ' ')
           echo "::error::Falha no deploy lftp após $MAX_ATTEMPTS tentativas: $LAST_ERR"
           exit 1
