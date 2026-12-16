@@ -23,7 +23,12 @@
     {
       "store": "amazon",
       "label": "Ver preço na Amazon",
-      "url": "https://www.amazon.com.br/s?k=purificador+agua+consul+cpb34as&tag=guiacasasma07-20"
+      "url": "https://link.amazon/B01iSbo3K"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://meli.la/1BF2dUx"
     },
     {
       "store": "magalu",

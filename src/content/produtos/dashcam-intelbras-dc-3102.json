@@ -23,8 +23,13 @@
     {
       "store": "amazon",
       "label": "Ver preço na Amazon",
-      "url": "https://www.amazon.com.br/s?k=camera+veicular+intelbras+dc+3102&tag=guiacasasma07-20",
+      "url": "https://link.amazon/B03qbBNrs",
       "note": "Garantia oficial no Brasil"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://meli.la/2inJbWk"
     },
     {
       "store": "magalu",

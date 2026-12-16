@@ -23,7 +23,12 @@
     {
       "store": "amazon",
       "label": "Ver preço na Amazon",
-      "url": "https://www.amazon.com.br/s?k=aspirador+vertical+wap+silent+speed+hepa&tag=guiacasasma07-20"
+      "url": "https://link.amazon/B0a4K0EMd"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://meli.la/1DX2q5o"
     },
     {
       "store": "magalu",
