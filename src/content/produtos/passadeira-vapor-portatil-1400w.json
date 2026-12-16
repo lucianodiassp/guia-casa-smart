@@ -1,0 +1,40 @@
+{
+  "name": "Passadeira a Vapor Portátil Electrolux / Oster com Chapa Aquecida (1200W–1400W)",
+  "brand": "Electrolux / Oster",
+  "pillar": "utilidades",
+  "badge": "Melhor Desempenho Diário",
+  "summary": "Esquenta em cerca de 35 segundos, combina vapor contínuo potente (1200W a 1400W) com chapa frontal aquecida para desamassar camisetas, vestidos, blazers e cortinas direto no cabide sem montar tábua.",
+  "priceRange": "Faixa: R$ 220 – R$ 350",
+  "rating": 4.8,
+  "image": "/images/utilidades/passadeira-vapor-portatil.webp",
+  "imageAlt": "Passadeira a vapor portátil ergonômica verde-petróleo e branca com reservatório translúcido e chapa metálica",
+  "highlights": [
+    "Desamassa camisetas, vestidos e blusas no cabide em 2 minutos sem queimar tecidos delicados",
+    "Ajuda a higienizar e eliminar cheiro de guardado em casacos, blazers e cortinas",
+    "Compacta o suficiente para levar em viagens profissionais e compromissos fora de casa"
+  ],
+  "specs": {
+    "Potência": "1200W a 1400W (atenção: escolha 127V ou 220V)",
+    "Aquecimento": "30 a 45 segundos",
+    "Reservatório": "200 a 250 ml removível (rende 2 a 4 peças)",
+    "Acessórios": "Escova auxiliar para tecidos pesados e fiapos"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=passadeira+vapor+portatil+electrolux+oster&tag=guiacasasma07-20",
+      "note": "Confira a voltagem (127V ou 220V)"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/passadeira+a+vapor+portatil+electrolux/"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/passadeira-a-vapor-portatil-oster-electrolux"
+    }
+  ]
+}

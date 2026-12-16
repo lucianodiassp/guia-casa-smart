@@ -1,0 +1,40 @@
+{
+  "name": "Trena a Laser Digital Bosch GLM 40 (Alcance 40m com Área e Volume)",
+  "brand": "Bosch",
+  "pillar": "consertos",
+  "badge": "Melhor Precisão e Durabilidade",
+  "summary": "Medidor a laser compacto com precisão de ±1,5 mm, proteção IP54 contra poeira e respingos, memória das últimas 10 medições, função Pitágoras para alturas sem escada e corpo emborrachado resistente.",
+  "priceRange": "Faixa: R$ 290 – R$ 410",
+  "rating": 4.9,
+  "image": "/images/consertos/trena-laser-bosch-glm40.webp",
+  "imageAlt": "Trena a laser digital Bosch GLM 40 azul-marinho e preta emborrachada com visor iluminado",
+  "highlights": [
+    "Calcula área (m²) e volume (m³) automaticamente com apenas 2 ou 3 cliques",
+    "Mede pé-direito alto e vãos de móveis em 2 segundos sem ajuda de outra pessoa",
+    "Proteção IP54 e corpo emborrachado que aguenta o dia a dia de pequenas reformas"
+  ],
+  "specs": {
+    "Alcance / Precisão": "0,15 a 40 metros (±1,5 mm)",
+    "Funções": "Distância, medição contínua, área (m²), volume (m³) e Pitágoras",
+    "Proteção": "IP54 contra poeira e respingos",
+    "Alimentação": "2 pilhas AAA (até ~5.000 medições)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver Bosch GLM 40 na Amazon",
+      "url": "https://link.amazon/B0g0swjn0",
+      "note": "Referência em precisão doméstica e profissional"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://meli.la/2kuVFCf"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/trena+a+laser+bosch+glm+40/"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Purificador de Água IBBL FR600 Speciale com Compressor (Natural e Gelada)",
+  "brand": "IBBL",
+  "pillar": "utilidades",
+  "badge": "Melhor Desempenho no Calor",
+  "summary": "Refrigeração por compressor de alta eficiência com reservatório de 2,18 litros, controle gradual de temperatura, sistema Girou Trocou para refil C+3 e fluxo contínuo de água filtrada natural mesmo sem energia elétrica.",
+  "priceRange": "Faixa: R$ 680 – R$ 890",
+  "rating": 4.8,
+  "image": "/images/utilidades/purificador-ibbl-fr600.webp",
+  "imageAlt": "Purificador de água gelada IBBL FR600 Speciale de bancada com alavancas duplas e acabamento clean",
+  "highlights": [
+    "Gela água de verdade (~10 °C) mesmo em dias de 35 °C+ e atende famílias de 2 a 6 pessoas com folga",
+    "Acionamento mecânico garante água filtrada natural mesmo durante quedas de energia",
+    "Refil C+3 original fácil de encontrar em lojas físicas e online, com troca em 1 minuto"
+  ],
+  "specs": {
+    "Refrigeração": "Compressor (ecogás R134a, reservatório 2,18 L)",
+    "Tensão": "127V ou 220V (atenção na compra — não é bivolt)",
+    "Instalação": "Bancada ou fixação na parede",
+    "Troca do Refil": "A cada 6 meses ou 3.000 litros (Refil IBBL C+3)"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://link.amazon/B026s3Pnt",
+      "note": "Confira a voltagem (127V ou 220V)"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/purificador+ibbl+fr600+speciale/"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/purificador-agua-ibbl-fr600-speciale"
+    }
+  ]
+}

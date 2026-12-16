@@ -1,0 +1,39 @@
+{
+  "name": "Interruptor Inteligente Touch Wi-Fi Sem Neutro (Padrão Brasil 4x2)",
+  "brand": "Ekaza / Nova Digital",
+  "pillar": "automacao",
+  "badge": "Melhor Custo-Benefício Sem Hub",
+  "summary": "Painel frontal em vidro temperado compatível com caixas 4x2 brasileiras (1, 2 ou 3 seções). Funciona apenas com Fase e Retorno, integra diretamente com Alexa e Google Assistente via Wi-Fi 2,4 GHz e acompanha capacitor antipiscamento.",
+  "priceRange": "Faixa: R$ 75 – R$ 130",
+  "rating": 4.7,
+  "image": "/images/automacao/interruptor-smart-sem-neutro.webp",
+  "imageAlt": "Interruptor inteligente touch de vidro temperado preto padrão 4x2 com três botões iluminados",
+  "highlights": [
+    "Funciona com suas lâmpadas LED comuns e mantém controle físico na parede + voz na Alexa",
+    "Acompanha capacitor antipiscamento para circuitos com lâmpadas LED de baixa potência",
+    "Permite agendamentos, timers e desligar a luz de fundo do botão para não incomodar no quarto"
+  ],
+  "specs": {
+    "Padrão": "Caixa 4x2 brasileira (versões de 1, 2 ou 3 teclas)",
+    "Fiação": "Sem fio neutro (apenas Fase + Retorno)",
+    "Conectividade": "Wi-Fi 2,4 GHz (apps Tuya / Smart Life / Ekaza)",
+    "Tensão": "Bivolt (100–240V) — homologado Anatel"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=interruptor+inteligente+sem+neutro+ekaza+nova+digital&tag=guiacasasma07-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/interruptor-inteligente-sem-neutro-wifi"
+    },
+    {
+      "store": "shopee",
+      "label": "Ver na Shopee",
+      "url": "https://shopee.com.br/search?keyword=interruptor+inteligente+sem+neutro+anatel"
+    }
+  ]
+}

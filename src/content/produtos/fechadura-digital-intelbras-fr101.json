@@ -1,0 +1,40 @@
+{
+  "name": "Fechadura Digital de Sobrepor Intelbras FR 101",
+  "brand": "Intelbras",
+  "pillar": "automacao",
+  "badge": "Melhor Custo-Benefício",
+  "summary": "Referência em durabilidade no Brasil: fechadura de sobrepor com teclado touch iluminado, travamento automático ao encostar a porta, alarme antiarrombamento e autonomia de até 1 ano com 4 pilhas AA alcalinas.",
+  "priceRange": "Faixa: R$ 360 – R$ 490",
+  "rating": 4.8,
+  "image": "/images/automacao/fechadura-intelbras-fr101.webp",
+  "imageAlt": "Fechadura digital de sobrepor Intelbras FR 101 preta com teclado touch numérico iluminado",
+  "highlights": [
+    "Travamento automático garante tranquilidade ao sair sem ficar na dúvida se trancou a porta",
+    "Senha protegida (permite digitar dígitos aleatórios antes da senha real) e função Não Perturbe",
+    "Alimentação externa de emergência com bateria 9V impede ficar trancado do lado de fora"
+  ],
+  "specs": {
+    "Instalação": "Sobrepor — portas de madeira de 25 a 50 mm",
+    "Abertura": "Senha numérica (até 4 senhas de 4 a 12 dígitos)",
+    "Alimentação": "4 pilhas AA alcalinas (duração média ~12 meses)",
+    "Emergência": "Terminal externo frontal para bateria 9V"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://link.amazon/B0fu4nL3r",
+      "note": "Marca líder em suporte no Brasil"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://meli.la/1SF3crG"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/fechadura+digital+intelbras+fr+101/"
+    }
+  ]
+}

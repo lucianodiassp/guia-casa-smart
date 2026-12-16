@@ -1,0 +1,39 @@
+{
+  "name": "Estante de Aço Reforçada 6 Prateleiras (30 cm) com Pintura Eletrostática",
+  "brand": "Pandim / Amapá / Similar",
+  "pillar": "garagem",
+  "badge": "Melhor Aproveitamento Vertical",
+  "summary": "Estrutura metálica modulável estreita (30 cm de profundidade) que aproveita a altura da parede sem roubar espaço de manobra do carro. Pintura eletrostática protege contra poeira e umidade leve.",
+  "priceRange": "Faixa: R$ 160 – R$ 280",
+  "rating": 4.7,
+  "image": "/images/garagem/estante-aco-30cm.webp",
+  "imageAlt": "Estante de aço cinza-escuro com 6 prateleiras reguláveis e sapatas protetoras para garagem",
+  "highlights": [
+    "Aproveita até 2,00 m de altura ocupando apenas 30 cm de profundidade na parede do fundo",
+    "Suporta de 25 a 50 kg por bandeja (ideal para lavadora, galões, tintas e caixas fechadas)",
+    "Pés com sapatas plásticas evitam riscar o piso e isolam o aço da água de lavagem"
+  ],
+  "specs": {
+    "Dimensões Típicas": "1,98 m (A) × 0,92 m (L) × 0,30 m (P)",
+    "Capacidade de Carga": "25 a 50 kg distribuídos por prateleira (conforme chapa)",
+    "Acabamento": "Aço com pintura eletrostática epóxi",
+    "Montagem": "Parafusos com regulagem livre de altura das bandejas"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver preço na Amazon",
+      "url": "https://www.amazon.com.br/s?k=estante+de+aco+reforcada+6+prateleiras+30cm&tag=guiacasasma07-20"
+    },
+    {
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://lista.mercadolivre.com.br/estante-aco-6-prateleiras-30cm-reforcada"
+    },
+    {
+      "store": "magalu",
+      "label": "Ver no Magalu",
+      "url": "https://www.magazineluiza.com.br/busca/estante+de+aco+6+prateleiras/"
+    }
+  ]
+}
