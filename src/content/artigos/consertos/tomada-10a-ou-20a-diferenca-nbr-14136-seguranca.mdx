@@ -3,6 +3,7 @@ title: "Tomada 10A ou 20A: Entenda a Diferença (NBR 14136), Bitola do Fio e Ris
 description: "Air fryer, micro-ondas ou secador não entra na tomada? Entenda a diferença entre tomada 10A e 20A (NBR 14136), potência máxima em 127V/220V e segurança elétrica."
 pillar: "consertos"
 publishedDate: 2026-12-16
+updatedDate: 2026-12-22
 cover: "/images/consertos/cover-tomada-10a-20a.webp"
 coverAlt: "Tomada elétrica padrão brasileiro NBR 14136 instalada na parede próxima a cabo elétrico e multímetro digital"
 featured: false
@@ -31,6 +32,8 @@ faqs:
   - question: "É seguro ligar um plugue fino (10A) em uma tomada de 20A?"
     answer: "Do ponto de vista de corrente elétrica sim, mas observe o encaixe mecânico: se o plugue de 10A ficar muito folgado na tomada de 20A (comum em tomadas muito usadas ou de baixa qualidade), o mau contato gera faísca e aquecimento. Prefira tomadas certificadas pelo Inmetro com boa pressão nas molas internas."
 ---
+
+import OutletCalculator from '../../../components/tools/OutletCalculator.astro';
 
 Você compra uma air fryer nova, um forno elétrico ou um secador de cabelo potente, vai ligar na parede da cozinha — e o plugue simplesmente **não entra na tomada**. A reação mais comum (e mais perigosa) em milhões de casas brasileiras é correr na ferragem e comprar um **adaptador redutor de 20A para 10A** ou um "T" (benjamim).
 
@@ -63,7 +66,9 @@ Isso explica uma dúvida muito comum: **por que a mesma air fryer de 1.700W tem 
 - Em **127V**: **1.700 W ÷ 127 V ≈ 13,4 A** → ultrapassa 10A, então **exige obrigatoriamente tomada 20A**.
 - Em **220V**: **1.700 W ÷ 220 V ≈ 7,7 A** → fica abaixo de 10A, então opera com folga em tomada 10A.
 
-> **Quer conferir quanto seus aparelhos de alta potência gastam na conta de luz?** Simule diretamente na nossa [Calculadora de Consumo Elétrico](/ferramentas/).
+<OutletCalculator showGuideLink={false} />
+
+> **Quer conferir quanto seus aparelhos de alta potência gastam na conta de luz?** Simule diretamente na nossa [página de Ferramentas e Calculadoras](/ferramentas/).
 
 ## Aparelhos comuns em casa: qual tomada cada um costuma exigir?
 

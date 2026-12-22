@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import OutletCalculator from '../components/tools/OutletCalculator.astro';
 import BtuCalculator from '../components/tools/BtuCalculator.astro';
 import SmartConsumptionCalculator from '../components/tools/SmartConsumptionCalculator.astro';
 import FAQSection from '../components/layout/FAQSection.astro';
@@ -11,6 +12,16 @@ const breadcrumbs = [
 ];
 
 const faqs = [
+  {
+    question: 'Como saber se meu aparelho precisa de tomada 10A ou 20A?',
+    answer:
+      'Divida a potência do aparelho em Watts pela tensão da sua casa (127V ou 220V). Se o resultado passar de 10 Amperes (mais de 1.270W em 127V ou mais de 2.200W em 220V), o aparelho exige tomada 20A (pino grosso de 4,8 mm) e fiação compatível — nunca use adaptador ou benjamim em tomada 10A.',
+  },
+  {
+    question: 'Posso ligar air fryer e micro-ondas na mesma tomada dupla de 20A?',
+    answer:
+      'Não simultaneamente em 127V! Uma air fryer de 1.700W + micro-ondas de 1.400W somam 3.100W (~24,4 A em 127V), ultrapassando o limite de 20A da tomada e do circuito. Use a opção "2º aparelho junto" na Calculadora de Tomada acima para simular com segurança.',
+  },
   {
     question: 'Como calcular os BTUs certos para um quarto com sol da tarde?',
     answer:
@@ -30,8 +41,8 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Ferramentas Gratuitas para Casa Inteligente (Calculadora de BTUs e Consumo)"
-  description="Use nossas calculadoras gratuitas para dimensionar BTUs do ar-condicionado e simular o consumo mensal em kWh e reais dos seus dispositivos smart no Brasil."
+  title="Ferramentas Gratuitas: Calculadora de Tomada 10A/20A, BTUs e Consumo Elétrico"
+  description="Calculadoras gratuitas para casa: descubra se precisa de tomada 10A ou 20A (NBR 14136), dimensione BTUs do ar-condicionado e simule o consumo em kWh e reais."
   canonicalPath="/ferramentas/"
   breadcrumbs={breadcrumbs}
   faqs={faqs}
@@ -48,11 +59,33 @@ const faqs = [
         Ferramentas do Guia Casa Smart
       </h1>
       <p class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-        Simule em segundos a capacidade ideal do seu ar-condicionado em BTUs e descubra quanto sua casa conectada consome na fatura de energia elétrica.
+        Calcule em segundos se seu aparelho exige tomada 10A ou 20A (NBR 14136), dimensione os BTUs ideais do ar-condicionado e descubra quanto sua casa conectada consome na conta de luz.
       </p>
+
+      <nav aria-label="Atalhos das calculadoras" class="mt-5 flex flex-wrap gap-2">
+        <a
+          href="#calculadora-tomada-10a-20a"
+          class="rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1.5 text-xs font-bold text-teal-900 transition-colors hover:bg-teal-100 dark:border-teal-900 dark:bg-teal-950/60 dark:text-teal-200 dark:hover:bg-teal-950"
+        >
+          1. Tomada 10A vs. 20A
+        </a>
+        <a
+          href="#calculadora-btus"
+          class="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-teal-400 hover:text-teal-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-500"
+        >
+          2. BTUs Ar-Condicionado
+        </a>
+        <a
+          href="#calculadora-consumo"
+          class="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-slate-700 transition-colors hover:border-teal-400 hover:text-teal-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-teal-500"
+        >
+          3. Consumo Casa Smart (R$/mês)
+        </a>
+      </nav>
     </header>
 
     <div class="mt-8 space-y-10">
+      <OutletCalculator />
       <BtuCalculator />
       <SmartConsumptionCalculator />
     </div>

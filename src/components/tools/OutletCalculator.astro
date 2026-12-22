@@ -1,0 +1,329 @@
+---
+export interface Props {
+  title?: string;
+  showGuideLink?: boolean;
+}
+
+const {
+  title = 'Calculadora de Tomada 10A vs. 20A e Potência Máxima (NBR 14136)',
+  showGuideLink = true,
+} = Astro.props;
+
+const presets = [
+  { label: 'Air Fryer (1.700 W)', watts: 1700 },
+  { label: 'Micro-ondas (1.400 W)', watts: 1400 },
+  { label: 'Secador (2.100 W)', watts: 2100 },
+  { label: 'Passadeira / Ferro (1.500 W)', watts: 1500 },
+  { label: 'Forno Elétrico (2.000 W)', watts: 2000 },
+  { label: 'Lava e Seca (2.000 W)', watts: 2000 },
+  { label: 'Lavadora Alta Pressão (1.600 W)', watts: 1600 },
+  { label: 'Geladeira / TV (250 W)', watts: 250 },
+];
+---
+
+<section
+  id="calculadora-tomada-10a-20a"
+  aria-label={title}
+  data-outlet-calculator
+  class="not-prose my-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900"
+>
+  <div class="border-b border-slate-200 pb-4 dark:border-slate-800">
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-900 dark:bg-teal-950 dark:text-teal-300">
+      Segurança Elétrica &amp; NBR 14136
+    </span>
+    <h2 class="mt-2 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+      {title}
+    </h2>
+    <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-400">
+      Descubra na hora se o seu aparelho exige tomada de 10A (pino fino 4,0 mm) ou 20A (pino grosso 4,8 mm), a corrente real em Amperes e a bitola mínima de fio recomendada.
+    </p>
+  </div>
+
+  <!-- Atalhos rápidos de eletrodomésticos -->
+  <div class="mt-5">
+    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+      Atalhos rápidos (clique para preencher)
+    </p>
+    <div class="mt-2 flex flex-wrap gap-2">
+      {presets.map((preset) => (
+        <button
+          type="button"
+          data-outlet-preset={preset.watts}
+          class="cursor-pointer rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-teal-500 hover:bg-teal-50 hover:text-teal-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-teal-400 dark:hover:bg-teal-950/60 dark:hover:text-teal-200"
+        >
+          {preset.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-5 grid gap-4 sm:grid-cols-3">
+    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+      <label class="block text-sm font-bold text-slate-900 dark:text-white">
+        Potência do aparelho (Watts)
+        <span class="mt-0.5 block text-xs font-normal text-slate-500 dark:text-slate-400">
+          Veja na etiqueta traseira ou manual (ex.: 1700W)
+        </span>
+        <input
+          type="number"
+          min="10"
+          max="8000"
+          step="10"
+          value="1700"
+          data-outlet-watts
+          class="mt-2.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+        />
+      </label>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+      <label class="block text-sm font-bold text-slate-900 dark:text-white">
+        Tensão da tomada (Volts)
+        <span class="mt-0.5 block text-xs font-normal text-slate-500 dark:text-slate-400">
+          Selecione a rede elétrica do seu imóvel
+        </span>
+        <select
+          data-outlet-voltage
+          class="mt-2.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+        >
+          <option value="127" selected>127V (SP, RJ, MG, PR, ES…)</option>
+          <option value="220">220V (DF, NE, SC, parte do RS…)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+      <label class="block text-sm font-bold text-slate-900 dark:text-white">
+        2º aparelho junto (opcional)
+        <span class="mt-0.5 block text-xs font-normal text-slate-500 dark:text-slate-400">
+          Em tomada dupla/mesmo circuito (0 = só um)
+        </span>
+        <input
+          type="number"
+          min="0"
+          max="8000"
+          step="10"
+          value="0"
+          data-outlet-extra
+          class="mt-2.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+        />
+      </label>
+    </div>
+  </div>
+
+  <!-- Resultado dinâmico -->
+  <div class="mt-6 rounded-2xl bg-slate-900 p-5 text-white sm:p-6 dark:bg-slate-950 dark:ring-1 dark:ring-slate-800">
+    <div class="grid gap-5 sm:grid-cols-3 sm:items-start">
+      <div class="sm:col-span-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-300" data-outlet-badge>
+          Tomada recomendada (ABNT NBR 14136)
+        </p>
+        <p class="mt-1 text-2xl font-extrabold text-amber-300 sm:text-3xl" data-outlet-result>
+          Tomada 20A (pino grosso 4,8 mm)
+        </p>
+        <p class="mt-2 text-xs leading-relaxed text-slate-200 sm:text-sm" data-outlet-alert>
+          A corrente de 13,4 A ultrapassa o limite de 10A em 127V (1.270 W). Nunca use adaptador redutor ou benjamim em tomada 10A — risco real de superaquecimento e derretimento.
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-slate-800/80 p-4 dark:bg-slate-900">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          Corrente calculada (I = P ÷ V)
+        </p>
+        <p class="mt-1 text-3xl font-extrabold text-white" data-outlet-amps>
+          13,4 A
+        </p>
+        <p class="mt-1 text-xs text-slate-300" data-outlet-total-watts>
+          Carga total: 1.700 W em 127V
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-5 grid gap-3 border-t border-slate-800 pt-4 text-xs sm:grid-cols-2">
+      <div class="rounded-xl bg-slate-800/50 p-3.5 dark:bg-slate-900/80">
+        <p class="font-bold uppercase tracking-wider text-teal-300">
+          Referência elétrica (ABNT NBR 5410)
+        </p>
+        <p class="mt-1 leading-relaxed text-slate-200" data-outlet-wire>
+          Cabo de cobre mínimo 2,5 mm² (ou 4,0 mm² em circuito dedicado longo) + disjuntor de 20A compatível com o condutor.
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-slate-800/50 p-3.5 dark:bg-slate-900/80">
+        <p class="font-bold uppercase tracking-wider text-amber-300">
+          Limite da tomada nesta tensão
+        </p>
+        <p class="mt-1 leading-relaxed text-slate-200" data-outlet-limits>
+          Em 127V: tomada 10A suporta até 1.270 W e tomada 20A suporta até 2.540 W.
+        </p>
+      </div>
+    </div>
+
+    {showGuideLink && (
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3.5 text-xs">
+        <span class="text-slate-400">
+          Nota: para instalação ou troca de disjuntores/fiação, consulte sempre um eletricista habilitado.
+        </span>
+        <a
+          href="/artigos/tomada-10a-ou-20a-diferenca-nbr-14136-seguranca/"
+          class="font-semibold text-teal-300 underline underline-offset-2 hover:text-teal-200"
+        >
+          Ler guia completo de Tomada 10A vs. 20A (NBR 14136) →
+        </a>
+      </div>
+    )}
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-outlet-calculator]').forEach(function (root) {
+      if (root.dataset.initialized) return;
+      root.dataset.initialized = 'true';
+
+      var wattsEl = root.querySelector('[data-outlet-watts]');
+      var voltageEl = root.querySelector('[data-outlet-voltage]');
+      var extraEl = root.querySelector('[data-outlet-extra]');
+      var presetBtns = root.querySelectorAll('[data-outlet-preset]');
+
+      var outResult = root.querySelector('[data-outlet-result]');
+      var outAlert = root.querySelector('[data-outlet-alert]');
+      var outAmps = root.querySelector('[data-outlet-amps]');
+      var outTotalWatts = root.querySelector('[data-outlet-total-watts]');
+      var outWire = root.querySelector('[data-outlet-wire]');
+      var outLimits = root.querySelector('[data-outlet-limits]');
+
+      var fmtInt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+      var fmtDec = new Intl.NumberFormat('pt-BR', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      });
+
+      function update() {
+        var w1 = Math.max(0, parseFloat(wattsEl.value) || 0);
+        var w2 = Math.max(0, parseFloat(extraEl.value) || 0);
+        var voltage = parseInt(voltageEl.value, 10) === 220 ? 220 : 127;
+
+        var totalW = w1 + w2;
+        var amps = totalW / voltage;
+        var max10 = voltage * 10;
+        var max20 = voltage * 20;
+
+        if (outAmps) outAmps.textContent = fmtDec.format(amps) + ' A';
+        if (outTotalWatts) {
+          outTotalWatts.textContent =
+            'Carga total: ' +
+            fmtInt.format(totalW) +
+            ' W em ' +
+            voltage +
+            'V' +
+            (w2 > 0 ? ' (2 aparelhos somados)' : '');
+        }
+        if (outLimits) {
+          outLimits.textContent =
+            'Em ' +
+            voltage +
+            'V: tomada 10A suporta até ' +
+            fmtInt.format(max10) +
+            ' W e tomada 20A suporta até ' +
+            fmtInt.format(max20) +
+            ' W.';
+        }
+
+        if (amps <= 10) {
+          if (outResult) {
+            outResult.textContent = 'Tomada 10A (pino fino 4,0 mm)';
+            outResult.className = 'mt-1 text-2xl font-extrabold text-emerald-300 sm:text-3xl';
+          }
+          if (outAlert) {
+            if (amps >= 8.5) {
+              outAlert.textContent =
+                'Fica dentro do limite de 10A (' +
+                fmtDec.format(amps) +
+                ' A), mas próximo do teto. Para uso contínuo prolongado (como forno, aquecedor ou air fryer), evite extensões/benjamins e prefira tomada certificada Inmetro (ou ponto de 20A se o circuito permitir).';
+            } else {
+              outAlert.textContent =
+                'Opera com folga em tomada padrão 10A (' +
+                fmtDec.format(amps) +
+                ' A em ' +
+                voltage +
+                'V). Apenas evite ligar outros equipamentos de aquecimento no mesmo ponto simultaneamente.';
+            }
+          }
+          if (outWire) {
+            outWire.textContent =
+              'Cabo de cobre mínimo 2,5 mm² para circuito de tomadas (TUG, NBR 5410) com disjuntor típico de 16A ou 20A. Nunca use fio fino de 1,5 mm² em tomadas.';
+          }
+        } else if (amps <= 20) {
+          if (outResult) {
+            outResult.textContent = 'Tomada 20A (pino grosso 4,8 mm)';
+            outResult.className = 'mt-1 text-2xl font-extrabold text-amber-300 sm:text-3xl';
+          }
+          if (outAlert) {
+            outAlert.textContent =
+              'A corrente de ' +
+              fmtDec.format(amps) +
+              ' A ultrapassa o limite da tomada 10A em ' +
+              voltage +
+              'V (' +
+              fmtInt.format(max10) +
+              ' W). Nunca use adaptador redutor ou benjamim em tomada 10A — risco real de superaquecimento e derretimento. Trocar só o espelho sem conferir a fiação também não basta.';
+          }
+          if (outWire) {
+            outWire.textContent =
+              amps >= 15
+                ? 'Recomendado circuito dedicado (TUE) com cabo de cobre de 2,5 mm² ou 4,0 mm² (conforme distância e agrupamento) + disjuntor exclusivo de 20A.'
+                : 'Cabo de cobre mínimo 2,5 mm² em bom estado + módulo 20A certificado Inmetro + disjuntor compatível de 20A (evite dividir o ponto com outro aparelho de calor).';
+          }
+        } else {
+          if (outResult) {
+            outResult.textContent = 'Acima de 20A — NÃO ligar em tomada comum!';
+            outResult.className = 'mt-1 text-2xl font-extrabold text-rose-400 sm:text-3xl';
+          }
+          if (outAlert) {
+            outAlert.textContent =
+              w2 > 0
+                ? 'A soma dos dois aparelhos (' +
+                  fmtInt.format(totalW) +
+                  ' W / ' +
+                  fmtDec.format(amps) +
+                  ' A) excede o máximo de 20A em ' +
+                  voltage +
+                  'V (' +
+                  fmtInt.format(max20) +
+                  ' W). Não ligue ambos na mesma tomada dupla nem no mesmo circuito — use circuitos separados ou alterne o uso.'
+                : 'A corrente de ' +
+                  fmtDec.format(amps) +
+                  ' A excede o limite máximo das tomadas residenciais NBR 14136 (20A / ' +
+                  fmtInt.format(max20) +
+                  ' W em ' +
+                  voltage +
+                  'V). Exige conexão direta (sem plugue/tomada) em circuito dedicado dimensionado por eletricista.';
+          }
+          if (outWire) {
+            outWire.textContent =
+              'Exige circuito dedicado exclusivo (4,0 mm², 6,0 mm² ou superior conforme potência e NBR 5410) com conexão direta por conector adequado e disjuntor próprio.';
+          }
+        }
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var presetVal = btn.getAttribute('data-outlet-preset');
+          if (presetVal && wattsEl) {
+            wattsEl.value = presetVal;
+            update();
+          }
+        });
+      });
+
+      [wattsEl, voltageEl, extraEl].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      });
+
+      update();
+    });
+  })();
+</script>
