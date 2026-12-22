@@ -255,15 +255,63 @@ const breadcrumbSchema =
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 )}
 
-<!-- Hooks opcionais de Analytics (via .env) -->
+<!-- Google Consent Mode v2 (LGPD) + Hooks opcionais de Analytics e AdSense (via .env) -->
+{(ga4Id || adsenseClient) && (
+  <script is:inline>
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () {
+        window.dataLayer.push(arguments);
+      };
+
+      var saved = null;
+      try {
+        var raw = localStorage.getItem('gcs-consent');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.analytics === 'boolean' && typeof parsed.ads === 'boolean') {
+            saved = parsed;
+          }
+        }
+      } catch (e) {}
+
+      var analyticsState = saved && saved.analytics ? 'granted' : 'denied';
+      var adsState = saved && saved.ads ? 'granted' : 'denied';
+
+      window.gtag('consent', 'default', {
+        ad_storage: adsState,
+        ad_user_data: adsState,
+        ad_personalization: adsState,
+        analytics_storage: analyticsState,
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500,
+      });
+      window.gtag('set', 'ads_data_redaction', adsState !== 'granted');
+      window.gtag('set', 'url_passthrough', true);
+
+      window.__gcsApplyConsent = function (prefs) {
+        var aState = prefs && prefs.analytics ? 'granted' : 'denied';
+        var adState = prefs && prefs.ads ? 'granted' : 'denied';
+        window.gtag('consent', 'update', {
+          ad_storage: adState,
+          ad_user_data: adState,
+          ad_personalization: adState,
+          analytics_storage: aState,
+        });
+        window.gtag('set', 'ads_data_redaction', adState !== 'granted');
+      };
+    })();
+  </script>
+)}
 {ga4Id && (
   <>
     <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
     <script is:inline define:vars={{ ga4Id }}>
       window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', ga4Id, { anonymize_ip: true });
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', ga4Id, { anonymize_ip: true });
     </script>
   </>
 )}

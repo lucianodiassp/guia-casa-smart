@@ -3,6 +3,9 @@ import { PILLAR_LIST } from '../../lib/pillars';
 import { INSTITUTIONAL_LINKS, SITE } from '../../lib/site';
 
 const currentYear = new Date().getFullYear();
+const hasConsentTags = Boolean(
+  import.meta.env.PUBLIC_GA4_ID || import.meta.env.PUBLIC_ADSENSE_CLIENT,
+);
 ---
 
 <footer
@@ -111,6 +114,17 @@ const currentYear = new Date().getFullYear();
               Feed RSS
             </a>
           </li>
+          {hasConsentTags && (
+            <li>
+              <button
+                type="button"
+                data-open-cookie-settings
+                class="cursor-pointer text-sm text-slate-600 transition-colors hover:text-teal-700 dark:text-slate-400 dark:hover:text-teal-400"
+              >
+                Preferências de Cookies
+              </button>
+            </li>
+          )}
         </ul>
       </div>
     </div>

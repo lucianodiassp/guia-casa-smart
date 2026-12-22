@@ -42,7 +42,7 @@ const breadcrumbs = [
           <strong>Navegação sem cadastro:</strong> você pode ler todos os guias, usar a busca e a calculadora de consumo sem criar conta nem informar dados pessoais.
         </li>
         <li>
-          <strong>Preferência de tema local:</strong> salvamos localmente no seu navegador (<code>localStorage</code>) apenas a sua escolha entre modo claro ou escuro (chave <code>gcs-theme</code>). Essa informação não sai do seu dispositivo.
+          <strong>Preferências locais no navegador:</strong> salvamos localmente no seu navegador (<code>localStorage</code>) apenas a sua escolha entre modo claro ou escuro (chave <code>gcs-theme</code>) e as suas preferências de consentimento de cookies (chave <code>gcs-consent</code>). Essas informações permanecem no seu dispositivo.
         </li>
         <li>
           <strong>Mensagens de contato:</strong> quando você envia uma mensagem pela página de <a href="/contato/">Contato</a> ou por e-mail, coletamos apenas seu nome, e-mail e o conteúdo da mensagem para responder à sua solicitação.
@@ -65,7 +65,15 @@ const breadcrumbs = [
         >
           Configurações de Anúncios do Google
         </a>{' '}
-        ou ajustando as permissões de cookies do seu navegador.
+        ou ajustando suas escolhas diretamente no nosso painel de{' '}
+        <button
+          type="button"
+          data-open-cookie-settings
+          class="cursor-pointer font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-900 dark:text-teal-400 dark:hover:text-teal-300"
+        >
+          Preferências de Cookies
+        </button>{' '}
+        (também disponível a qualquer momento no rodapé do site) ou nas permissões do seu navegador.
       </p>
 
       <h2>3. Base legal e finalidade do tratamento</h2>

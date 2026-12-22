@@ -1,0 +1,207 @@
+---
+const hasConsentTags = Boolean(
+  import.meta.env.PUBLIC_GA4_ID || import.meta.env.PUBLIC_ADSENSE_CLIENT,
+);
+---
+
+{hasConsentTags && (
+  <aside
+    id="gcs-cookie-banner"
+    role="dialog"
+    aria-modal="false"
+    aria-label="Preferências de cookies e privacidade"
+    data-pagefind-ignore="all"
+    class="fixed inset-x-3 bottom-3 z-50 mx-auto hidden max-w-2xl rounded-2xl border border-slate-200/90 bg-white/95 p-4 shadow-xl ring-1 ring-slate-900/5 backdrop-blur-md sm:inset-x-6 sm:bottom-5 sm:p-5 dark:border-slate-700/90 dark:bg-slate-900/95 dark:ring-white/10"
+  >
+    <div class="flex flex-col gap-3.5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+            Privacidade &amp; Cookies (LGPD)
+          </p>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
+            Usamos cookies essenciais para lembrar seu tema e, com sua permissão, cookies de estatística (Google Analytics) e publicidade (Google AdSense) para manter o portal gratuito. Consulte nossa{' '}
+            <a
+              href="/politica-privacidade/"
+              class="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-900 dark:text-teal-400 dark:hover:text-teal-300"
+            >
+              Política de Privacidade
+            </a>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Painel expansível de preferências -->
+      <div
+        id="gcs-cookie-prefs"
+        class="hidden space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/90 p-3.5 text-xs dark:border-slate-800 dark:bg-slate-950/70"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-slate-900 dark:text-slate-100">Essenciais (sempre ativos)</p>
+            <p class="text-slate-500 dark:text-slate-400">Tema claro/escuro e gravação desta escolha.</p>
+          </div>
+          <span class="rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-bold text-teal-800 dark:bg-teal-950 dark:text-teal-300">
+            Ativo
+          </span>
+        </div>
+
+        <label class="flex cursor-pointer items-center justify-between gap-3 border-t border-slate-200/80 pt-2.5 dark:border-slate-800">
+          <div>
+            <p class="font-bold text-slate-900 dark:text-slate-100">Métricas de audiência (GA4)</p>
+            <p class="text-slate-500 dark:text-slate-400">Ajuda a entender quais guias são mais úteis (IP anonimizado).</p>
+          </div>
+          <input
+            id="gcs-consent-analytics"
+            type="checkbox"
+            checked
+            class="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600 dark:border-slate-600 dark:bg-slate-900"
+          />
+        </label>
+
+        <label class="flex cursor-pointer items-center justify-between gap-3 border-t border-slate-200/80 pt-2.5 dark:border-slate-800">
+          <div>
+            <p class="font-bold text-slate-900 dark:text-slate-100">Publicidade (Google AdSense)</p>
+            <p class="text-slate-500 dark:text-slate-400">Permite exibir anúncios relevantes que financiam o portal.</p>
+          </div>
+          <input
+            id="gcs-consent-ads"
+            type="checkbox"
+            checked
+            class="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600 dark:border-slate-600 dark:bg-slate-900"
+          />
+        </label>
+      </div>
+
+      <!-- Botões de ação -->
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button
+          type="button"
+          id="gcs-cookie-customize"
+          class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+        >
+          Personalizar
+        </button>
+        <button
+          type="button"
+          id="gcs-cookie-reject"
+          class="rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+        >
+          Apenas essenciais
+        </button>
+        <button
+          type="button"
+          id="gcs-cookie-save"
+          class="hidden rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+        >
+          Salvar preferências
+        </button>
+        <button
+          type="button"
+          id="gcs-cookie-accept"
+          class="rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500"
+        >
+          Aceitar todos
+        </button>
+      </div>
+    </div>
+  </aside>
+)}
+
+<script is:inline>
+  (function () {
+    var STORAGE_KEY = 'gcs-consent';
+    var banner = document.getElementById('gcs-cookie-banner');
+    if (!banner) return;
+
+    var prefsPanel = document.getElementById('gcs-cookie-prefs');
+    var analyticsInput = document.getElementById('gcs-consent-analytics');
+    var adsInput = document.getElementById('gcs-consent-ads');
+    var btnCustomize = document.getElementById('gcs-cookie-customize');
+    var btnReject = document.getElementById('gcs-cookie-reject');
+    var btnSave = document.getElementById('gcs-cookie-save');
+    var btnAccept = document.getElementById('gcs-cookie-accept');
+
+    function readSaved() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.analytics === 'boolean' && typeof parsed.ads === 'boolean') {
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function saveAndApply(analytics, ads) {
+      var payload = {
+        analytics: Boolean(analytics),
+        ads: Boolean(ads),
+        updatedAt: new Date().toISOString(),
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+      if (typeof window.__gcsApplyConsent === 'function') {
+        window.__gcsApplyConsent(payload);
+      }
+      banner.classList.add('hidden');
+    }
+
+    function openBanner(showPrefs) {
+      var saved = readSaved();
+      if (analyticsInput) analyticsInput.checked = saved ? saved.analytics : true;
+      if (adsInput) adsInput.checked = saved ? saved.ads : true;
+      if (prefsPanel && btnSave && btnCustomize) {
+        if (showPrefs) {
+          prefsPanel.classList.remove('hidden');
+          btnSave.classList.remove('hidden');
+          btnCustomize.classList.add('hidden');
+        } else {
+          prefsPanel.classList.add('hidden');
+          btnSave.classList.add('hidden');
+          btnCustomize.classList.remove('hidden');
+        }
+      }
+      banner.classList.remove('hidden');
+    }
+
+    if (!readSaved()) {
+      openBanner(false);
+    }
+
+    if (btnCustomize) {
+      btnCustomize.addEventListener('click', function () {
+        openBanner(true);
+      });
+    }
+    if (btnReject) {
+      btnReject.addEventListener('click', function () {
+        saveAndApply(false, false);
+      });
+    }
+    if (btnAccept) {
+      btnAccept.addEventListener('click', function () {
+        saveAndApply(true, true);
+      });
+    }
+    if (btnSave) {
+      btnSave.addEventListener('click', function () {
+        saveAndApply(
+          analyticsInput ? analyticsInput.checked : false,
+          adsInput ? adsInput.checked : false
+        );
+      });
+    }
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || typeof target.closest !== 'function') return;
+      if (target.closest('[data-open-cookie-settings]')) {
+        event.preventDefault();
+        openBanner(true);
+      }
+    });
+  })();
+</script>
