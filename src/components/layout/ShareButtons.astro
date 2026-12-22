@@ -101,7 +101,13 @@ const xHref = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encod
         input.value = url;
         document.body.appendChild(input);
         input.select();
-        try { document.execCommand('copy'); markCopied(); } catch (e) {}
+        try {
+          var legacyCopy = Reflect.get(document, 'execCommand');
+          if (typeof legacyCopy === 'function') {
+            legacyCopy.call(document, 'copy');
+            markCopied();
+          }
+        } catch (e) {}
         document.body.removeChild(input);
       }
     });

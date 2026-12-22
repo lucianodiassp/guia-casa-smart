@@ -23,17 +23,7 @@
     {
       "store": "amazon",
       "label": "Ver preço na Amazon",
-      "url": "https://link.amazon/B0dJXk0Nq"
-    },
-    {
-      "store": "mercadolivre",
-      "label": "Ver no Mercado Livre",
-      "url": "https://lista.mercadolivre.com.br/estante-aco-6-prateleiras-30cm-reforcada"
-    },
-    {
-      "store": "magalu",
-      "label": "Ver no Magalu",
-      "url": "https://www.magazineluiza.com.br/busca/estante+de+aco+6+prateleiras/"
+      "url": "https://link.amazon/B03qBJRMY"
     }
   ]
 }

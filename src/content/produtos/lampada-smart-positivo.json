@@ -23,18 +23,7 @@
     {
       "store": "amazon",
       "label": "Ver preço na Amazon",
-      "url": "https://link.amazon/B0gmqudW9"
-    },
-    {
-      "store": "mercadolivre",
-      "label": "Ver no Mercado Livre",
-      "url": "https://lista.mercadolivre.com.br/smart-lampada-wifi-positivo"
-    },
-    {
-      "store": "shopee",
-      "label": "Ver na Shopee",
-      "url": "https://shopee.com.br/search?keyword=smart+lampada+positivo"
+      "url": "https://link.amazon/B00UI00Ki"
     }
   ]
 }
-

@@ -23,12 +23,7 @@
     {
       "store": "amazon",
       "label": "Ver preço na Amazon",
-      "url": "https://www.amazon.com.br/s?k=sonoff+zbmini+l2+extreme&tag=guiacasasma07-20"
-    },
-    {
-      "store": "mercadolivre",
-      "label": "Ver no Mercado Livre",
-      "url": "https://lista.mercadolivre.com.br/sonoff-zbmini-l2-extreme"
+      "url": "https://link.amazon/B04nXiE57"
     }
   ]
 }

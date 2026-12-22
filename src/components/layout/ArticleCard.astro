@@ -35,6 +35,8 @@ const readingTime = calculateReadingTime(
     <img
       src={article.data.cover}
       alt={article.data.coverAlt}
+      width="1280"
+      height="720"
       loading={featured ? 'eager' : 'lazy'}
       fetchpriority={featured ? 'high' : undefined}
       decoding="async"

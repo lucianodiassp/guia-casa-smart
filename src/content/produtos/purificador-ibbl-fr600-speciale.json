@@ -23,18 +23,8 @@
     {
       "store": "amazon",
       "label": "Ver preço na Amazon",
-      "url": "https://link.amazon/B026s3Pnt",
+      "url": "https://link.amazon/B05KUDQ54",
       "note": "Confira a voltagem (127V ou 220V)"
-    },
-    {
-      "store": "magalu",
-      "label": "Ver no Magalu",
-      "url": "https://www.magazineluiza.com.br/busca/purificador+ibbl+fr600+speciale/"
-    },
-    {
-      "store": "mercadolivre",
-      "label": "Ver no Mercado Livre",
-      "url": "https://lista.mercadolivre.com.br/purificador-agua-ibbl-fr600-speciale"
     }
   ]
 }

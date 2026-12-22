@@ -23,18 +23,8 @@
     {
       "store": "amazon",
       "label": "Ver preço na Amazon",
-      "url": "https://www.amazon.com.br/s?k=sensor+abertura+porta+janela+wifi+ekaza+tuya&tag=guiacasasma07-20",
+      "url": "https://link.amazon/B07SUFyuP",
       "note": "Entrega rápida Prime"
-    },
-    {
-      "store": "mercadolivre",
-      "label": "Ver no Mercado Livre",
-      "url": "https://lista.mercadolivre.com.br/sensor-abertura-porta-wifi-alexa"
-    },
-    {
-      "store": "shopee",
-      "label": "Ver na Shopee",
-      "url": "https://shopee.com.br/search?keyword=sensor+abertura+porta+wifi+tuya"
     }
   ]
 }

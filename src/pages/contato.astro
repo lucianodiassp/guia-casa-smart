@@ -185,7 +185,7 @@ const breadcrumbs = [
       var feedback = document.getElementById('contact-feedback');
       if (!form || !feedback) return;
 
-      form.addEventListener('submit', function (event) {
+      form.addEventListener('submit', async function (event) {
         var hasEndpoint = form.getAttribute('data-has-endpoint') === 'true';
         var fallbackEmail = form.getAttribute('data-fallback-email') || 'contato@guiacasasmart.com';
 
@@ -246,37 +246,31 @@ const breadcrumbs = [
           };
         }
 
-        fetch(form.action, requestInit)
-          .then(function (res) {
-            return res.json().catch(function () {
-              return { success: res.ok };
-            }).then(function (data) {
-              if (!res.ok || (isWeb3Forms && data && data.success === false)) {
-                throw new Error((data && data.message) || 'Falha no envio');
-              }
-              return data;
-            });
-          })
-          .then(function () {
-            form.reset();
-            feedback.textContent =
-              'Mensagem enviada com sucesso! Responderemos em breve no seu e-mail.';
-            feedback.className =
-              'rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-medium text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200';
-          })
-          .catch(function (err) {
-            var reason = err && err.message && err.message !== 'Falha no envio' ? ' (' + err.message + ')' : '';
-            feedback.textContent =
-              'Não foi possível enviar pelo formulário agora' + reason + '. Você pode escrever diretamente para ' + fallbackEmail + '.';
-            feedback.className =
-              'rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-900 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200';
-          })
-          .finally(function () {
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.textContent = 'Enviar mensagem';
-            }
+        try {
+          var res = await fetch(form.action, requestInit);
+          var data = await res.json().catch(function () {
+            return { success: res.ok };
           });
+          if (!res.ok || (isWeb3Forms && data && data.success === false)) {
+            throw new Error((data && data.message) || 'Falha no envio');
+          }
+          form.reset();
+          feedback.textContent =
+            'Mensagem enviada com sucesso! Responderemos em breve no seu e-mail.';
+          feedback.className =
+            'rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-medium text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200';
+        } catch (err) {
+          var reason = err && err.message && err.message !== 'Falha no envio' ? ' (' + err.message + ')' : '';
+          feedback.textContent =
+            'Não foi possível enviar pelo formulário agora' + reason + '. Você pode escrever diretamente para ' + fallbackEmail + '.';
+          feedback.className =
+            'rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-900 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-200';
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar mensagem';
+          }
+        }
       });
     })();
   </script>

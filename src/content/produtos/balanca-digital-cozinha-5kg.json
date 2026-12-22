@@ -18,12 +18,12 @@
     {
       "store": "amazon",
       "label": "Ver Balança Digital na Amazon",
-      "url": "https://www.amazon.com.br/s?k=balanca+digital+cozinha+inox+5kg+tara&tag=guiacasasma07-20"
+      "url": "https://link.amazon/B03SnMuiX"
     },
     {
-      "store": "shopee",
-      "label": "Ver ofertas na Shopee",
-      "url": "https://shopee.com.br/search?keyword=balanca+digital+cozinha+inox+5kg"
+      "store": "mercadolivre",
+      "label": "Ver no Mercado Livre",
+      "url": "https://meli.la/32hrJ7U"
     }
   ]
 }

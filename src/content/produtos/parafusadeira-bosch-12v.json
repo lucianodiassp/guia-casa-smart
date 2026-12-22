@@ -23,18 +23,8 @@
     {
       "store": "amazon",
       "label": "Ver preço na Amazon",
-      "url": "https://link.amazon/B0aAloFYG",
+      "url": "https://link.amazon/B0cjUSRfQ",
       "note": "Verifique versão com 1 ou 2 baterias"
-    },
-    {
-      "store": "mercadolivre",
-      "label": "Ver no Mercado Livre",
-      "url": "https://lista.mercadolivre.com.br/parafusadeira-bosch-gsb-120-li"
-    },
-    {
-      "store": "magalu",
-      "label": "Ver no Magalu",
-      "url": "https://www.magazineluiza.com.br/busca/parafusadeira+bosch+gsb+120+li/"
     }
   ]
 }

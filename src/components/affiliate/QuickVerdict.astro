@@ -1,8 +1,11 @@
 ---
+import { getEntry } from 'astro:content';
 import { STORE_CONFIG, type AffiliateStore } from '../../lib/format';
 
 export interface Props {
   title?: string;
+  /** Opcional: carrega a oferta principal automaticamente da collection produtos */
+  productId?: string;
   winner: string;
   summary: string;
   idealFor?: string;
@@ -14,16 +17,21 @@ export interface Props {
 
 const {
   title = 'Veredito Rápido',
+  productId,
   winner,
   summary,
   idealFor,
   runnerUp,
   ctaUrl,
   ctaLabel = 'Ver preço atual',
-  ctaStore = 'amazon',
+  ctaStore,
 } = Astro.props;
 
-const storeCfg = STORE_CONFIG[ctaStore] ?? STORE_CONFIG.outro;
+const catalogEntry = productId ? await getEntry('produtos', productId) : undefined;
+const primaryOffer = catalogEntry?.data.offers[0];
+const resolvedCtaUrl = ctaUrl ?? primaryOffer?.url;
+const resolvedCtaStore = ctaStore ?? primaryOffer?.store ?? 'amazon';
+const storeCfg = STORE_CONFIG[resolvedCtaStore] ?? STORE_CONFIG.outro;
 ---
 
 <aside
@@ -75,14 +83,15 @@ const storeCfg = STORE_CONFIG[ctaStore] ?? STORE_CONFIG.outro;
     </div>
   )}
 
-  {ctaUrl && (
+  {resolvedCtaUrl && (
     <div class="mt-5 flex flex-wrap items-center gap-3">
       <a
-        href={ctaUrl}
+        href={resolvedCtaUrl}
         target="_blank"
         rel="nofollow sponsored noopener noreferrer"
         data-affiliate-link="true"
-        data-affiliate-store={ctaStore}
+        data-affiliate-store={resolvedCtaStore}
+        data-affiliate-product-id={productId}
         data-affiliate-product={winner}
         data-affiliate-placement="quick_verdict"
         class:list={[

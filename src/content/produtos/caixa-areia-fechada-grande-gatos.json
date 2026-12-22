@@ -23,17 +23,7 @@
     {
       "store": "amazon",
       "label": "Ver preço na Amazon",
-      "url": "https://link.amazon/B068ihfFX"
-    },
-    {
-      "store": "mercadolivre",
-      "label": "Ver no Mercado Livre",
-      "url": "https://lista.mercadolivre.com.br/caixa-areia-fechada-grande-gato-filtro"
-    },
-    {
-      "store": "shopee",
-      "label": "Ver na Shopee",
-      "url": "https://shopee.com.br/search?keyword=caixa+areia+fechada+grande+gato"
+      "url": "https://link.amazon/B0bagmQX1"
     }
   ]
 }

@@ -23,13 +23,8 @@
     {
       "store": "amazon",
       "label": "Ver preço na Amazon",
-      "url": "https://link.amazon/B06HRvq1u",
+      "url": "https://link.amazon/B039tNwiU",
       "note": "Alta durabilidade e envio Prime"
-    },
-    {
-      "store": "mercadolivre",
-      "label": "Ver no Mercado Livre",
-      "url": "https://lista.mercadolivre.com.br/chave-inglesa-ajustavel-10-tramontina"
     }
   ]
 }
