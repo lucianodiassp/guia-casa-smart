@@ -1,0 +1,30 @@
+{
+  "name": "Câmera Interna Wi-Fi 360° Full HD Intelbras iM4 C (Com Auto Tracking)",
+  "brand": "Intelbras",
+  "pillar": "automacao",
+  "badge": "Melhor 360° com Garantia Nacional",
+  "summary": "Versão motorizada 360° da linha Mibo Intelbras: reúne o suporte nacional da iM3 C com rastreamento automático de movimento (Auto Tracking) e modo privacidade físico que oculta a lente com um toque.",
+  "priceRange": "Faixa: R$ 220 – R$ 295",
+  "rating": 4.8,
+  "image": "/images/automacao/camera-intelbras-im4c.webp",
+  "imageAlt": "Câmera interna Wi-Fi 360 graus branca com haste de inclinação e base giratória estilo Intelbras iM4 C",
+  "highlights": [
+    "Auto Tracking gira a câmera automaticamente acompanhando pessoas ou pets pelo ambiente",
+    "Modo privacidade físico recolhe a lente para dentro do corpo quando você está em casa",
+    "App Mibo Smart consolidado no Brasil, gravação em microSD até 256 GB e suporte Alexa"
+  ],
+  "specs": {
+    "Resolução": "Full HD 1080p com visão noturna IR até 10 m",
+    "Movimento": "Pan 355° horizontal / Tilt 85° vertical + Auto Tracking",
+    "Áudio e Alertas": "Áudio bidirecional + IA para pessoas e detecção de ruídos",
+    "Armazenamento": "Cartão microSD (até 256 GB) ou nuvem opcional Mibo Cloud",
+    "Conectividade": "Wi-Fi 2,4 GHz • Compatível com Alexa e Google Assistente"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver Intelbras iM4 C na Amazon",
+      "url": "https://link.amazon/B0bwpbW3M"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Câmera Interna Wi-Fi Smart Ekaza (Ecossistema Tuya / Smart Life)",
+  "brand": "Ekaza",
+  "pillar": "automacao",
+  "badge": "Melhor para Ecossistema Tuya / Smart Life",
+  "summary": "Opção prática e acessível para quem já centraliza interruptores, tomadas e sensores nos apps Ekaza, Tuya ou Smart Life e quer criar automações integradas sem instalar mais um aplicativo no celular.",
+  "priceRange": "Faixa: R$ 135 – R$ 210",
+  "rating": 4.6,
+  "image": "/images/automacao/camera-ekaza-wifi-interna.webp",
+  "imageAlt": "Câmera interna Wi-Fi smart branca minimalista estilo Ekaza compatível com Tuya e Alexa",
+  "highlights": [
+    "Integra nativamente com apps Ekaza, Tuya e Smart Life para rotinas com lâmpadas e sensores",
+    "Visualização ao vivo, visão noturna infravermelho e áudio bidirecional direto pelo celular",
+    "Gravação local em cartão microSD (sem obrigatoriedade de assinatura mensal na nuvem)"
+  ],
+  "specs": {
+    "Resolução": "Full HD 1080p com visão noturna infravermelho",
+    "Aplicativo": "Ekaza / Tuya Smart / Smart Life (automação unificada)",
+    "Áudio e Alertas": "Áudio bidirecional + alertas de detecção de movimento",
+    "Armazenamento": "Cartão microSD local ou nuvem opcional no app",
+    "Conectividade": "Wi-Fi 2,4 GHz • Compatível com Alexa e Google Assistente"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver Câmera Ekaza na Amazon",
+      "url": "https://link.amazon/B07tGqmC2"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Câmera Interna Wi-Fi 360° Full HD TP-Link Tapo C200 (Pan/Tilt)",
+  "brand": "TP-Link",
+  "pillar": "automacao",
+  "badge": "Melhor Custo-Benefício 360°",
+  "summary": "Uma das câmeras internas 360° mais vendidas do mundo: combina rotação motorizada horizontal e vertical, aplicativo Tapo muito rápido, suporte a RTSP/ONVIF para usuários avançados e ótimo preço no Brasil.",
+  "priceRange": "Faixa: R$ 175 – R$ 245",
+  "rating": 4.8,
+  "image": "/images/automacao/camera-tapo-c200.webp",
+  "imageAlt": "Câmera interna Wi-Fi 360 graus branca esférica sobre base motorizada estilo TP-Link Tapo C200",
+  "highlights": [
+    "Rotação motorizada 360° horizontal e 114° vertical permite varrer todo o ambiente pelo celular",
+    "Aplicativo Tapo leve e estável, com modo privacidade, alarme sonoro e integração Alexa/Google",
+    "Suporte a protocolos RTSP/ONVIF (funciona com gravadores NVR e Home Assistant sem nuvem paga)"
+  ],
+  "specs": {
+    "Resolução": "Full HD 1080p com visão noturna IR até 9 m",
+    "Movimento": "Pan 360° horizontal / Tilt 114° vertical (motorizada)",
+    "Áudio e Alertas": "Áudio bidirecional + detecção de movimento e alarme sonoro",
+    "Armazenamento": "Cartão microSD local (até 512 GB em revisões atuais) ou Tapo Care opcional",
+    "Conectividade": "Wi-Fi 2,4 GHz • Alexa, Google Assistente e RTSP/ONVIF"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver TP-Link Tapo C200 na Amazon",
+      "url": "https://link.amazon/B029RNDtC"
+    }
+  ]
+}

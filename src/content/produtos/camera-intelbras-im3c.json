@@ -1,0 +1,30 @@
+{
+  "name": "Câmera Interna Wi-Fi Full HD Intelbras iM3 C (Lente Fixa Grande-Angular)",
+  "brand": "Intelbras",
+  "pillar": "automacao",
+  "badge": "Melhor Estabilidade & Suporte no Brasil",
+  "summary": "Câmera interna compacta com lente fixa grande-angular, visão noturna nítida, detecção inteligente de pessoas e sons (como choro de bebê) e base magnética prática — ideal para monitorar um cômodo inteiro sem partes móveis.",
+  "priceRange": "Faixa: R$ 190 – R$ 260",
+  "rating": 4.8,
+  "image": "/images/automacao/camera-intelbras-im3c.webp",
+  "imageAlt": "Câmera interna Wi-Fi branca compacta de lente fixa com base magnética estilo Intelbras iM3 C",
+  "highlights": [
+    "Lente fixa grande-angular cobre praticamente toda a sala ou quarto sem precisar girar",
+    "Base magnética facilita fixar em prateleiras, geladeira ou placa metálica inclusa sem obra",
+    "App Mibo Smart em português, garantia nacional Intelbras e gravação em microSD até 256 GB"
+  ],
+  "specs": {
+    "Resolução": "Full HD 1080p com visão noturna IR até 10 m",
+    "Tipo de Lente": "Fixa grande-angular (campo de visão amplo ~131° diagonal)",
+    "Áudio e Alertas": "Áudio bidirecional + detecção de pessoas e ruídos anormais",
+    "Armazenamento": "Cartão microSD (até 256 GB) ou nuvem opcional Mibo Cloud",
+    "Conectividade": "Wi-Fi 2,4 GHz • Compatível com Alexa e Google Assistente"
+  },
+  "offers": [
+    {
+      "store": "amazon",
+      "label": "Ver Intelbras iM3 C na Amazon",
+      "url": "https://link.amazon/B0affgJUt"
+    }
+  ]
+}
